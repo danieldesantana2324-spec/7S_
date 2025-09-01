@@ -1,0 +1,3337 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8">
+  <title>Untitled</title>
+  
+
+</head>
+<body>
+<!-- partial:index.partial.html -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mídia Kit 7Segundos - Potencialize seu Evento</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap');
+        
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #1e40af 0%, #dc2626 50%, #fbbf24 100%);
+        }
+        
+        .stage-bg {
+            background: linear-gradient(rgba(30, 64, 175, 0.8), rgba(220, 38, 38, 0.8)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23000" width="1200" height="600"/><circle fill="%23fbbf24" cx="600" cy="300" r="200" opacity="0.3"/><rect fill="%23dc2626" x="0" y="500" width="1200" height="100" opacity="0.5"/><circle fill="%23ffffff" cx="200" cy="100" r="5"/><circle fill="%23ffffff" cx="400" cy="80" r="3"/><circle fill="%23ffffff" cx="800" cy="120" r="4"/><circle fill="%23ffffff" cx="1000" cy="90" r="6"/></svg>');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .page {
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 2rem;
+            box-sizing: border-box;
+        }
+        
+        .stat-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+        
+        .service-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .service-card:hover {
+            transform: scale(1.05);
+        }
+        
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .nav-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-dot.active {
+            background: #fbbf24;
+            transform: scale(1.3);
+        }
+        
+        .social-icon {
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            transform: scale(1.2) rotate(5deg);
+        }
+        
+        .slide-in-right {
+            animation: slideInRight 2s ease-out;
+        }
+        
+        @keyframes slideInRight {
+            0% { 
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            100% { 
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Gallery Styles */
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: white;
+            padding: 1rem;
+            transform: translateY(100%);
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        /* Phone Mockup Styles */
+        .phone-mockup {
+            width: 250px;
+            height: 500px;
+            background: #000;
+            border-radius: 30px;
+            padding: 12px;
+            position: relative;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+            margin: 0 auto;
+        }
+
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #833ab4, #fd1d1d, #fcb045);
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .phone-notch {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 20px;
+            background: #000;
+            border-radius: 0 0 12px 12px;
+            z-index: 10;
+        }
+
+        /* Small Phone Mockup Styles for Gallery */
+        .phone-mockup-small {
+            width: 180px;
+            height: 360px;
+            background: #000;
+            border-radius: 25px;
+            padding: 8px;
+            position: relative;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+            margin: 0 auto;
+        }
+
+        .phone-screen-small {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #833ab4, #fd1d1d, #fcb045);
+            border-radius: 18px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .phone-notch-small {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 15px;
+            background: #000;
+            border-radius: 0 0 10px 10px;
+            z-index: 10;
+        }
+
+        .video-placeholder-small {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 140px;
+            height: 220px;
+            background: rgba(0,0,0,0.5);
+            border: 2px dashed #fff;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .video-placeholder-small:hover {
+            background: rgba(0,0,0,0.7);
+            border-color: #fbbf24;
+        }
+
+        .video-placeholder {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 180px;
+            height: 280px;
+            background: rgba(0,0,0,0.5);
+            border: 2px dashed #fff;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
+
+        /* Video Embed Styles */
+        .video-embed {
+            position: absolute;
+            top: 16px;
+            left: 2px;
+            right: 2px;
+            bottom: 12px;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .video-embed iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 12px;
+        }
+
+        .video-embed video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        /* Laptop Mockup Styles */
+        .laptop-mockup {
+            width: 500px;
+            height: 320px;
+            background: #c0c0c0;
+            border-radius: 12px 12px 0 0;
+            padding: 15px 15px 0 15px;
+            position: relative;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+            margin: 0 auto;
+        }
+
+        .laptop-screen {
+            width: 100%;
+            height: 100%;
+            background: #1877f2;
+            border-radius: 6px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .laptop-base {
+            width: 520px;
+            height: 15px;
+            background: linear-gradient(to bottom, #d0d0d0, #a0a0a0);
+            border-radius: 0 0 15px 15px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .laptop-trackpad {
+            position: absolute;
+            bottom: 3px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 6px;
+            background: #909090;
+            border-radius: 3px;
+        }
+
+        .facebook-header {
+            background: #1877f2;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            padding: 0 15px;
+            color: white;
+        }
+
+        .facebook-content {
+            background: #f0f2f5;
+            height: calc(100% - 50px);
+            padding: 15px;
+        }
+
+        .facebook-post {
+            background: white;
+            border-radius: 6px;
+            padding: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .video-placeholder-facebook {
+            width: 100%;
+            height: 150px;
+            background: rgba(0,0,0,0.1);
+            border: 2px dashed #1877f2;
+            border-radius: 6px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #1877f2;
+            text-align: center;
+            margin-top: 8px;
+        }
+
+        /* Content Organization */
+        .content-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .section-divider {
+            width: 100px;
+            height: 4px;
+            background: #fbbf24;
+            margin: 0 auto 2rem auto;
+        }
+
+        /* Video Upload Styles */
+        .video-upload-area {
+            border: 2px dashed #4a5568;
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .video-upload-area:hover {
+            border-color: #3182ce;
+            background-color: rgba(49, 130, 206, 0.1);
+        }
+
+        .video-upload-area.dragover {
+            border-color: #3182ce;
+            background-color: rgba(49, 130, 206, 0.2);
+        }
+
+        .video-preview {
+            max-width: 100%;
+            max-height: 200px;
+            border-radius: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .phone-mockup {
+                width: 200px;
+                height: 400px;
+            }
+            
+            .laptop-mockup {
+                width: 400px;
+                height: 260px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white">
+    
+    <!-- Navigation Dots -->
+    <div class="fixed top-8 right-8 z-50 flex flex-col space-y-3">
+        <div class="nav-dot active" onclick="goToPage(0)"></div>
+        <div class="nav-dot" onclick="goToPage(1)"></div>
+        <div class="nav-dot" onclick="goToPage(2)"></div>
+        <div class="nav-dot" onclick="goToPage(3)"></div>
+        <div class="nav-dot" onclick="goToPage(4)"></div>
+        <div class="nav-dot" onclick="goToPage(5)"></div>
+        <div class="nav-dot" onclick="goToPage(6)"></div>
+        <div class="nav-dot" onclick="goToPage(7)"></div>
+        <div class="nav-dot" onclick="goToPage(8)"></div>
+    </div>
+
+    <!-- Page 0: Capa -->
+    <div class="page justify-center items-center relative" style="background: url('https://web.arapiraca.al.gov.br/wp-content/uploads/2024/06/WhatsAppImage20240627at12.54.57.jpeg') center/cover no-repeat;">
+        <div class="absolute inset-0 stage-bg opacity-60"></div>
+        <div class="absolute inset-0 bg-black bg-opacity-30"></div>
+        <div class="content-section text-center z-10">
+            <div class="floating mb-8">
+                <img src="https://lh3.googleusercontent.com/d/1F3WrBNyfb5oHXDtDb9j2PsjOk0ICZlWO" alt="7Segundos Logo" class="mx-auto max-w-md w-full h-auto" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <div class="text-6xl font-bold mb-4 bg-gradient-to-r from-yellow-400 via-red-500 to-blue-600 bg-clip-text text-transparent hidden">
+                    7SEGUNDOS
+                </div>
+            </div>
+            <h1 class="text-5xl md:text-7xl font-black mb-6 leading-tight">
+                POTENCIALIZE<br>
+                <span class="text-yellow-400">SEU EVENTO</span>
+            </h1>
+            <p class="text-xl md:text-2xl mb-8 text-gray-200 max-w-2xl mx-auto">
+                Cobertura profissional que transforma eventos em experiências inesquecíveis
+            </p>
+            <button onclick="goToPage(1)" class="bg-red-600 hover:bg-red-700 text-white font-bold py-4 px-8 rounded-full text-xl transition-all duration-300 pulse-animation">
+                Descubra Como <i class="fas fa-arrow-down ml-2"></i>
+            </button>
+        </div>
+        
+        <!-- Floating Elements -->
+        <div class="absolute top-20 left-20 text-yellow-400 text-4xl floating" style="animation-delay: 0.5s;">
+            <i class="fas fa-music"></i>
+        </div>
+        <div class="absolute bottom-32 right-32 text-blue-400 text-3xl floating" style="animation-delay: 1s;">
+            <i class="fas fa-camera"></i>
+        </div>
+        <div class="absolute top-40 right-20 text-red-400 text-2xl floating" style="animation-delay: 1.5s;">
+            <i class="fas fa-microphone"></i>
+        </div>
+    </div>
+
+    <!-- Page 1: Nossa Experiência -->
+    <div class="page justify-center items-center relative bg-gray-900">
+        <div class="absolute inset-0 bg-gradient-to-br from-blue-900 via-purple-900 to-red-900 opacity-30"></div>
+        <div class="content-section z-10">
+            <div class="section-header">
+                <h2 class="section-title bg-gradient-to-r from-yellow-400 via-red-500 to-blue-600 bg-clip-text text-transparent">
+                    NOSSA EXPERIÊNCIA
+                </h2>
+                <div class="section-divider"></div>
+            </div>
+            
+            <!-- Main Introduction Text -->
+            <div class="bg-white bg-opacity-10 p-8 rounded-2xl backdrop-blur-sm mb-12 text-center">
+                <p class="text-xl text-gray-200 leading-relaxed mb-6">
+                    Após o sucesso em coberturas de grandes eventos em diversas cidades, como o <span class="text-yellow-400 font-semibold">São João de Arapiraca</span> e o <span class="text-yellow-400 font-semibold">Festival da Liberdade e Juventude</span>, em Girau do Ponciano, o 7Segundos está pronto para levar seu município a um novo patamar de visibilidade e engajamento.
+                </p>
+                <p class="text-lg text-gray-300 leading-relaxed">
+                    Seja uma festa tradicional, festival cultural, evento esportivo ou celebração local, nossa equipe especializada faz a cobertura completa, com transmissão ao vivo, entrevistas exclusivas e conteúdo dinâmico que conecta seu evento diretamente com a comunidade.
+                </p>
+            </div>
+            
+            <!-- Value for Municipalities -->
+            <div class="bg-gradient-to-r from-red-600 to-blue-600 p-8 rounded-2xl text-center">
+                <h3 class="text-2xl font-bold mb-6 text-yellow-400">
+                    <i class="fas fa-building mr-3"></i>Para Sua Prefeitura
+                </h3>
+                <p class="text-lg text-gray-200 leading-relaxed">
+                    Com ampla audiência e presença nas principais redes sociais, oferecemos à sua prefeitura a oportunidade de divulgar o evento de forma profissional, atraindo mais público, valorizando a cultura local e fortalecendo a imagem da gestão pública.
+                </p>
+            </div>
+        </div>
+        <button onclick="goToPage(2)" class="absolute bottom-8 right-8 bg-yellow-400 hover:bg-yellow-500 text-black font-bold py-3 px-6 rounded-full">
+            Próximo <i class="fas fa-arrow-right ml-2"></i>
+        </button>
+    </div>
+
+    <!-- Page 2: Galeria de Eventos -->
+    <div class="page justify-center items-center gradient-bg">
+        <div class="content-section">
+            <div class="section-header">
+                <h2 class="section-title text-white">
+                    Nossos <span class="text-yellow-400">Eventos</span>
+                </h2>
+                <div class="section-divider"></div>
+                <p class="text-xl text-gray-200 max-w-3xl mx-auto">
+                    Confira alguns dos grandes eventos que já cobrimos com sucesso
+                </p>
+            </div>
+            
+            <!-- Success Cases Cards -->
+            <div class="grid md:grid-cols-2 gap-8 mb-12">
+                <div class="bg-gradient-to-br from-yellow-500 to-orange-600 p-8 rounded-xl text-center cursor-pointer hover:scale-105 transition-all duration-300" onclick="openEventGalleryModal('sao-joao')">
+                    <i class="fas fa-calendar-alt text-5xl mb-4"></i>
+                    <h3 class="text-3xl font-bold mb-4">São João de Arapiraca</h3>
+                    <p class="text-lg mb-4">Cobertura completa do maior evento junino da região</p>
+                    <div class="text-sm bg-white bg-opacity-20 rounded-lg p-3">
+                        <p><strong>Alcance:</strong> +500K pessoas</p>
+                        <p><strong>Transmissões:</strong> 15 lives</p>
+                        <p><strong>Entrevistas:</strong> 50+ personalidades</p>
+                    </div>
+                    <div class="mt-4 text-sm font-semibold">
+                        <i class="fas fa-images mr-2"></i>Clique para ver fotos
+                    </div>
+                </div>
+                <div class="bg-gradient-to-br from-blue-500 to-purple-600 p-8 rounded-xl text-center cursor-pointer hover:scale-105 transition-all duration-300" onclick="openEventGalleryModal('festival-liberdade')">
+                    <i class="fas fa-music text-5xl mb-4"></i>
+                    <h3 class="text-3xl font-bold mb-4">Festival da Liberdade</h3>
+                    <p class="text-lg mb-4">Girau do Ponciano - Evento cultural de grande impacto</p>
+                    <div class="text-sm bg-white bg-opacity-20 rounded-lg p-3">
+                        <p><strong>Alcance:</strong> +300K pessoas</p>
+                        <p><strong>Transmissões:</strong> 10 lives</p>
+                        <p><strong>Entrevistas:</strong> 30+ artistas</p>
+                    </div>
+                    <div class="mt-4 text-sm font-semibold">
+                        <i class="fas fa-images mr-2"></i>Clique para ver fotos
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin Login Button -->
+            <div class="text-center">
+                <button onclick="showAdminModal()" class="bg-gray-700 hover:bg-gray-600 text-white px-6 py-2 rounded-lg text-sm transition-all duration-300">
+                    <i class="fas fa-user-shield mr-2"></i>Login Admin
+                </button>
+            </div>
+        </div>
+        <button onclick="goToPage(3)" class="absolute bottom-8 right-8 bg-yellow-400 hover:bg-yellow-500 text-black font-bold py-3 px-6 rounded-full">
+            Próximo <i class="fas fa-arrow-right ml-2"></i>
+        </button>
+    </div>
+
+    <!-- Page 3: Quem Somos -->
+    <div class="page justify-center items-center bg-gray-900">
+        <div class="content-section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    Quem <span class="text-yellow-400">Somos</span>
+                </h2>
+                <div class="section-divider"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <div class="space-y-6 text-lg">
+                        <div class="bg-white bg-opacity-10 p-6 rounded-lg backdrop-blur-sm">
+                            <h3 class="font-semibold text-yellow-400 mb-2 text-xl">Portal de Notícias Líder</h3>
+                            <p>Referência em jornalismo local com credibilidade e alcance incomparáveis na região.</p>
+                        </div>
+                        <div class="bg-white bg-opacity-10 p-6 rounded-lg backdrop-blur-sm">
+                            <h3 class="font-semibold text-yellow-400 mb-2 text-xl">Cobertura Multiplataforma</h3>
+                            <p>Presença consolidada em web, redes sociais e rádio para máxima visibilidade.</p>
+                        </div>
+                        <div class="bg-white bg-opacity-10 p-6 rounded-lg backdrop-blur-sm">
+                            <h3 class="font-semibold text-yellow-400 mb-2 text-xl">Engajamento Garantido</h3>
+                            <p>Audiência fiel e engajada que confia no nosso conteúdo e recomendações.</p>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-3xl font-bold text-center mb-8 text-yellow-400">Áreas de Atuação</h3>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="text-center p-6 bg-white bg-opacity-10 rounded-lg backdrop-blur-sm floating">
+                            <i class="fas fa-music text-5xl text-yellow-400 mb-4"></i>
+                            <h4 class="font-semibold text-lg">Festivais</h4>
+                        </div>
+                        <div class="text-center p-6 bg-white bg-opacity-10 rounded-lg backdrop-blur-sm floating" style="animation-delay: 0.3s;">
+                            <i class="fas fa-futbol text-5xl text-red-500 mb-4"></i>
+                            <h4 class="font-semibold text-lg">Esportes</h4>
+                        </div>
+                        <div class="text-center p-6 bg-white bg-opacity-10 rounded-lg backdrop-blur-sm floating" style="animation-delay: 0.6s;">
+                            <i class="fas fa-theater-masks text-5xl text-blue-400 mb-4"></i>
+                            <h4 class="font-semibold text-lg">Cultura</h4>
+                        </div>
+                        <div class="text-center p-6 bg-white bg-opacity-10 rounded-lg backdrop-blur-sm floating" style="animation-delay: 0.9s;">
+                            <i class="fas fa-glass-cheers text-5xl text-green-400 mb-4"></i>
+                            <h4 class="font-semibold text-lg">Eventos</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <button onclick="goToPage(4)" class="absolute bottom-8 right-8 bg-yellow-400 hover:bg-yellow-500 text-black font-bold py-3 px-6 rounded-full">
+            Próximo <i class="fas fa-arrow-right ml-2"></i>
+        </button>
+    </div>
+
+    <!-- Page 4: Nossos Resultados -->
+    <div class="page justify-center items-center gradient-bg">
+        <div class="content-section">
+            <div class="section-header">
+                <h2 class="section-title text-white">
+                    Nossos <span class="text-yellow-400">Resultados</span>
+                </h2>
+                <div class="section-divider"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+                <!-- Website Stats -->
+                <div class="stat-card bg-gradient-to-br from-blue-600 to-blue-800 p-6 rounded-xl text-center" onclick="showStatDetails('website')">
+                    <i class="fas fa-globe text-5xl mb-4"></i>
+                    <h3 class="text-2xl font-bold mb-2">Website</h3>
+                    <div class="text-4xl font-black text-yellow-400 mb-2">+1M</div>
+                    <p class="text-sm">Visualizações mensais</p>
+                    <div class="mt-2 text-xs opacity-70">Clique para mais detalhes</div>
+                </div>
+                
+                <!-- Instagram Stats -->
+                <div class="stat-card bg-gradient-to-br from-pink-600 to-purple-800 p-6 rounded-xl text-center" onclick="showStatDetails('instagram')">
+                    <i class="fab fa-instagram text-5xl mb-4"></i>
+                    <h3 class="text-2xl font-bold mb-2">Instagram</h3>
+                    <div class="text-xl font-bold text-yellow-400">272K seguidores</div>
+                    <div class="text-xl font-bold text-yellow-400">52M views</div>
+                    <p class="text-sm">Engajamento alto</p>
+                    <div class="mt-2 text-xs opacity-70">Clique para mais detalhes</div>
+                </div>
+                
+                <!-- Facebook Stats -->
+                <div class="stat-card bg-gradient-to-br from-blue-500 to-blue-700 p-6 rounded-xl text-center" onclick="showStatDetails('facebook')">
+                    <i class="fab fa-facebook text-5xl mb-4"></i>
+                    <h3 class="text-2xl font-bold mb-2">Facebook</h3>
+                    <div class="text-xl font-bold text-yellow-400">145K seguidores</div>
+                    <div class="text-xl font-bold text-yellow-400">137K alcance</div>
+                    <p class="text-sm">Mensal</p>
+                    <div class="mt-2 text-xs opacity-70">Clique para mais detalhes</div>
+                </div>
+                
+                <!-- Radio Stats -->
+                <div class="stat-card bg-gradient-to-br from-red-600 to-red-800 p-6 rounded-xl text-center" onclick="showStatDetails('radio')">
+                    <i class="fas fa-radio text-5xl mb-4"></i>
+                    <h3 class="text-2xl font-bold mb-2">Rádio</h3>
+                    <div class="text-3xl font-bold text-yellow-400">#1</div>
+                    <p class="text-sm">Líder audiência</p>
+                    <p class="text-xs">18h-19h Kantar Ibope</p>
+                    <div class="mt-2 text-xs opacity-70">Clique para mais detalhes</div>
+                </div>
+            </div>
+            
+            <!-- Social Media Icons -->
+            <div class="flex justify-center space-x-8">
+                <a href="https://www.facebook.com/7segundos" target="_blank" rel="noopener noreferrer" class="social-icon text-5xl text-blue-400 hover:text-blue-300">
+                    <i class="fab fa-facebook"></i>
+                </a>
+                <a href="https://www.instagram.com/setesegundos" target="_blank" rel="noopener noreferrer" class="social-icon text-5xl text-pink-400 hover:text-pink-300">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://twitter.com/7segundos" target="_blank" rel="noopener noreferrer" class="social-icon text-5xl text-blue-300 hover:text-blue-200">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                <a href="https://www.youtube.com/@7Segundos-e5n" target="_blank" rel="noopener noreferrer" class="social-icon text-5xl text-red-400 hover:text-red-300">
+                    <i class="fab fa-youtube"></i>
+                </a>
+            </div>
+        </div>
+        <button onclick="goToPage(5)" class="absolute bottom-8 right-8 bg-yellow-400 hover:bg-yellow-500 text-black font-bold py-3 px-6 rounded-full">
+            Próximo <i class="fas fa-arrow-right ml-2"></i>
+        </button>
+    </div>
+
+    <!-- Page 5: O que Oferecemos -->
+    <div class="page justify-center items-center bg-gray-900">
+        <div class="content-section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    O que <span class="text-yellow-400">Oferecemos</span>
+                </h2>
+                <div class="section-divider"></div>
+            </div>
+            
+            <!-- Main Services -->
+            <div class="grid md:grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="service-card bg-white bg-opacity-10 p-8 rounded-xl text-center backdrop-blur-sm">
+                    <div class="bg-red-500 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-broadcast-tower text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Cobertura em Tempo Real</h3>
+                    <p class="text-base text-gray-200 leading-relaxed">Estaremos presentes durante todo o evento, realizando publicações nas redes sociais e no nosso site, garantindo que cada momento seja compartilhado com nossa vasta audiência.</p>
+                </div>
+                
+                <div class="service-card bg-white bg-opacity-10 p-8 rounded-xl text-center backdrop-blur-sm">
+                    <div class="bg-blue-500 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-microphone-alt text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Entrevistas Exclusivas</h3>
+                    <p class="text-base text-gray-200 leading-relaxed">Realizaremos entrevistas com políticos, empresários que contribuem para o evento, ambulantes e artistas, destacando suas histórias e a importância do festival na promoção da cultura e do lazer na região.</p>
+                </div>
+                
+                <div class="service-card bg-white bg-opacity-10 p-8 rounded-xl text-center backdrop-blur-sm">
+                    <div class="bg-green-500 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-chart-line text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Aumento da Visibilidade</h3>
+                    <p class="text-base text-gray-200 leading-relaxed">Com nossa ampla gama de acessos e interações, seu evento ganhará uma visibilidade significativa, alcançando um público ainda maior e gerando mais interesse na participação, inclusive antes do evento acontecer estaremos promovendo o material de divulgação em nossas redes.</p>
+                </div>
+            </div>
+        </div>
+        <button onclick="goToPage(6)" class="absolute bottom-8 right-8 bg-yellow-400 hover:bg-yellow-500 text-black font-bold py-3 px-6 rounded-full">
+            Próximo <i class="fas fa-arrow-right ml-2"></i>
+        </button>
+    </div>
+
+    <!-- Page 6: Instagram Mockups -->
+    <div class="page justify-center items-center relative" style="background: linear-gradient(135deg, #833ab4 0%, #fd1d1d 50%, #fcb045 100%);">
+        <div class="absolute inset-0 bg-black bg-opacity-40"></div>
+        <div class="content-section z-10">
+            <div class="section-header">
+                <h2 class="section-title text-white">
+                    <i class="fab fa-instagram mr-4 text-pink-300"></i>
+                    Divulgação no <span class="text-pink-300">Instagram</span>
+                </h2>
+                <div class="section-divider bg-pink-300"></div>
+                <p class="text-xl text-gray-200 max-w-3xl mx-auto mb-8">
+                    Veja como seu evento será divulgado para nossos <span class="text-pink-300 font-bold">272K seguidores</span> no Instagram
+                </p>
+            </div>
+            
+            <!-- Celular Principal -->
+            <div class="flex justify-center mb-8">
+                <div class="phone-mockup cursor-pointer hover:scale-105 transition-all duration-300" onclick="openVideoGallery()">
+                    <div class="phone-screen">
+                        <div class="phone-notch"></div>
+                        
+                        <!-- Instagram Interface -->
+                        <div class="absolute top-8 left-4 right-4">
+                            <div class="flex items-center mb-4">
+                                <div class="w-8 h-8 bg-gradient-to-r from-pink-500 to-purple-500 rounded-full mr-2"></div>
+                                <span class="text-white text-sm font-semibold">7segundos</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Conteúdo do Celular Principal -->
+                        <div class="absolute top-20 left-4 right-4 bottom-4 flex flex-col justify-center text-center">
+                            <i class="fas fa-video text-6xl text-white mb-4 animate-pulse"></i>
+                            <h3 class="text-white font-bold text-lg mb-2">Nossas Coberturas</h3>
+                            <p class="text-gray-300 text-sm mb-4">Clique para ver exemplos reais dos eventos</p>
+                            <div class="bg-white bg-opacity-20 rounded-lg p-3">
+                                <p class="text-xs text-gray-200">🎪 São João • 🎭 Festival • 🎤 Entrevistas</p>
+                                <p class="text-xs text-gray-200">🔴 Ao Vivo • 🎵 Shows • 👥 Público</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Instagram Stats -->
+            <div class="text-center">
+                <div class="bg-white bg-opacity-20 p-6 rounded-2xl inline-block backdrop-blur-sm">
+                    <h3 class="text-2xl font-bold mb-4">📊 Alcance no Instagram</h3>
+                    <div class="grid grid-cols-3 gap-6 text-center">
+                        <div>
+                            <div class="text-3xl font-bold text-yellow-300">272K</div>
+                            <p class="text-sm">Seguidores</p>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold text-yellow-300">52M</div>
+                            <p class="text-sm">Views Mensais</p>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold text-yellow-300">8.5%</div>
+                            <p class="text-sm">Engajamento</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <button onclick="goToPage(7)" class="absolute bottom-8 right-8 bg-yellow-400 hover:bg-yellow-500 text-black font-bold py-3 px-6 rounded-full">
+            Próximo <i class="fas fa-arrow-right ml-2"></i>
+        </button>
+    </div>
+
+    <!-- Page 7: Facebook Mockup -->
+    <div class="page justify-center items-center relative" style="background: linear-gradient(135deg, #1877f2 0%, #42a5f5 100%);">
+        <div class="absolute inset-0 bg-black bg-opacity-30"></div>
+        <div class="content-section z-10">
+            <div class="section-header">
+                <h2 class="section-title text-white">
+                    <i class="fas fa-globe mr-4 text-blue-300"></i>
+                    Divulgação no <span class="text-blue-300">Site</span>
+                </h2>
+                <div class="section-divider bg-blue-300"></div>
+                <p class="text-xl text-gray-200 max-w-3xl mx-auto mb-8">
+                    Veja como seu evento será divulgado no nosso site com <span class="text-blue-300 font-bold">+1M visualizações mensais</span>
+                </p>
+            </div>
+            
+            <!-- Laptop Mockup -->
+            <div class="flex justify-center mb-8">
+                <div>
+                    <div class="laptop-mockup">
+                        <div class="laptop-screen relative bg-white overflow-hidden">
+                            <!-- Imagem do Site em Tela Cheia -->
+                            <img 
+                                src="https://lh3.googleusercontent.com/d/105yk8v-ePNy6NFYX7jevnCmGAWgTJtF_" 
+                                alt="Screenshot do site 7Segundos" 
+                                class="w-full h-full object-cover absolute inset-0"
+                                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="w-full h-full bg-gradient-to-br from-blue-600 to-blue-800 flex flex-col items-center justify-center text-white absolute inset-0" style="display: none;">
+                                <i class="fas fa-globe text-6xl mb-4 opacity-75"></i>
+                                <h3 class="text-2xl font-bold mb-2">Site 7Segundos</h3>
+                                <p class="text-lg opacity-75">Portal de Notícias</p>
+                                <p class="text-sm opacity-50 mt-2">+1M visualizações mensais</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="laptop-base">
+                        <div class="laptop-trackpad"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Site Stats -->
+            <div class="text-center">
+                <div class="bg-white bg-opacity-20 p-6 rounded-2xl inline-block backdrop-blur-sm">
+                    <h3 class="text-2xl font-bold mb-4">📊 Alcance no Site</h3>
+                    <div class="grid grid-cols-3 gap-6 text-center">
+                        <div>
+                            <div class="text-3xl font-bold text-yellow-300">+1M</div>
+                            <p class="text-sm">Visualizações Mensais</p>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold text-yellow-300">500K</div>
+                            <p class="text-sm">Usuários Únicos</p>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold text-yellow-300">#1</div>
+                            <p class="text-sm">Portal da Região</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <button onclick="goToPage(8)" class="absolute bottom-8 right-8 bg-yellow-400 hover:bg-yellow-500 text-black font-bold py-3 px-6 rounded-full">
+            Próximo <i class="fas fa-arrow-right ml-2"></i>
+        </button>
+    </div>
+
+    <!-- Page 8: Proposta de Valor -->
+    <div class="page justify-center items-center bg-gray-900 relative">
+        <div class="absolute inset-0 bg-gradient-to-br from-blue-900 via-purple-900 to-red-900 opacity-50"></div>
+        <div class="content-section text-center z-10">
+            <div class="section-header">
+                <h2 class="section-title">
+                    Proposta de <span class="text-yellow-400">Valor</span>
+                </h2>
+                <div class="section-divider"></div>
+            </div>
+            
+            <div class="bg-white bg-opacity-10 p-8 rounded-2xl backdrop-blur-sm mb-8">
+                <div class="text-6xl md:text-8xl font-black text-yellow-400 mb-6">
+                    R$ 5.000,00
+                </div>
+                
+                <div class="text-lg md:text-xl text-gray-200 leading-relaxed mb-8 max-w-4xl mx-auto">
+                    <p class="mb-6">
+                        Oferecemos toda essa cobertura completa por esse investimento. 
+                        Esse valor não só garantirá uma divulgação abrangente do seu evento, mas também contribuirá para 
+                        reforçar a imagem do evento como um marco cultural e econômico na região.
+                    </p>
+                    
+                    <p class="text-center font-semibold text-yellow-300">
+                        Estamos à disposição para discutir essa proposta e ajustar detalhes conforme necessário. 
+                        Juntos, podemos fazer do seu evento um sucesso ainda maior!
+                    </p>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-6 mt-8">
+                    <div class="text-center">
+                        <i class="fas fa-video text-4xl text-red-400 mb-3"></i>
+                        <h4 class="font-semibold mb-2 text-lg">Transmissão ao Vivo</h4>
+                        <p class="text-sm text-gray-300">Cobertura em tempo real em todas as plataformas</p>
+                    </div>
+                    <div class="text-center">
+                        <i class="fas fa-microphone text-4xl text-blue-400 mb-3"></i>
+                        <h4 class="font-semibold mb-2 text-lg">Entrevistas</h4>
+                        <p class="text-sm text-gray-300">Conteúdo exclusivo com personalidades</p>
+                    </div>
+                    <div class="text-center">
+                        <i class="fas fa-share-alt text-4xl text-green-400 mb-3"></i>
+                        <h4 class="font-semibold mb-2 text-lg">Divulgação 360°</h4>
+                        <p class="text-sm text-gray-300">Promoção multiplataforma completa</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <button onclick="goToPage(9)" class="absolute bottom-8 right-8 bg-yellow-400 hover:bg-yellow-500 text-black font-bold py-3 px-6 rounded-full">
+            Próximo <i class="fas fa-arrow-right ml-2"></i>
+        </button>
+    </div>
+
+    <!-- Page 9: Call to Action -->
+    <div class="page justify-center items-center gradient-bg relative">
+        <div class="absolute inset-0 stage-bg opacity-60"></div>
+        <div class="content-section text-center z-10">
+            <h2 class="text-5xl md:text-7xl font-black mb-8 leading-tight">
+                TRANSFORME SEU EVENTO<br>
+                EM UM <span class="text-yellow-400">SUCESSO</span>
+            </h2>
+            
+            <p class="text-xl md:text-2xl mb-12 text-gray-200 max-w-3xl mx-auto">
+                Junte-se aos organizadores que já descobriram o poder da cobertura profissional do 7Segundos
+            </p>
+            
+            <div class="space-y-6 mb-12">
+                <button onclick="contact()" class="bg-red-600 hover:bg-red-700 text-white font-bold py-6 px-12 rounded-full text-2xl transition-all duration-300 pulse-animation block mx-auto">
+                    <i class="fas fa-phone mr-3"></i>
+                    ENTRE EM CONTATO AGORA
+                </button>
+                
+                <div class="flex justify-center space-x-8 text-lg">
+                    <div class="flex items-center">
+                        <i class="fas fa-phone text-yellow-400 mr-2"></i>
+                        <span>(XX) XXXX-XXXX</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-envelope text-yellow-400 mr-2"></i>
+                        <span>contato@7segundos.com</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-white bg-opacity-10 p-8 rounded-2xl backdrop-blur-sm">
+                <h3 class="text-2xl font-bold mb-6">Por que escolher o 7Segundos?</h3>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="text-center">
+                        <div class="text-4xl mb-3">🏆</div>
+                        <h4 class="font-semibold mb-2 text-lg">Credibilidade</h4>
+                        <p class="text-sm">Referência em jornalismo local</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl mb-3">📈</div>
+                        <h4 class="font-semibold mb-2 text-lg">Alcance</h4>
+                        <p class="text-sm">Milhões de visualizações mensais</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl mb-3">🎯</div>
+                        <h4 class="font-semibold mb-2 text-lg">Resultados</h4>
+                        <p class="text-sm">ROI comprovado em eventos</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <button onclick="goToPage(0)" class="absolute bottom-8 left-8 bg-gray-700 hover:bg-gray-600 text-white font-bold py-3 px-6 rounded-full">
+            <i class="fas fa-home mr-2"></i> Início
+        </button>
+    </div>
+    
+    <script>
+        let currentPage = 0;
+        const totalPages = 9;
+
+        function goToPage(pageIndex) {
+            const pages = document.querySelectorAll('.page');
+            const targetPage = pages[pageIndex];
+            
+            // Update navigation dots
+            document.querySelectorAll('.nav-dot').forEach((dot, index) => {
+                dot.classList.toggle('active', index === pageIndex);
+            });
+            
+            // Smooth scroll to page
+            targetPage.scrollIntoView({ 
+                behavior: 'smooth',
+                block: 'start'
+            });
+            
+            currentPage = pageIndex;
+        }
+
+        // Update active dot based on scroll position
+        function updateActiveNavDot() {
+            const pages = document.querySelectorAll('.page');
+            const scrollPosition = window.scrollY + window.innerHeight / 2;
+            
+            pages.forEach((page, index) => {
+                const pageTop = page.offsetTop;
+                const pageBottom = pageTop + page.offsetHeight;
+                
+                if (scrollPosition >= pageTop && scrollPosition < pageBottom) {
+                    document.querySelectorAll('.nav-dot').forEach((dot, dotIndex) => {
+                        dot.classList.toggle('active', dotIndex === index);
+                    });
+                    currentPage = index;
+                }
+            });
+        }
+
+        // Listen for scroll events
+        window.addEventListener('scroll', updateActiveNavDot);
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelector('.nav-dot').classList.add('active');
+        });
+
+        function contact() {
+            alert('Entre em contato conosco:\n\nTelefone: (XX) XXXX-XXXX\nEmail: contato@7segundos.com\n\nOu visite nosso portal para mais informações!');
+        }
+
+        // Gallery System
+        let isAdmin = false;
+        let currentEvent = '';
+        let eventPhotos = {
+            'sao-joao': [],
+            'festival-liberdade': []
+        };
+
+        // Load photos from localStorage
+        function loadPhotos() {
+            const saved = localStorage.getItem('eventPhotos');
+            if (saved) {
+                eventPhotos = JSON.parse(saved);
+            }
+        }
+
+        // Save photos to localStorage
+        function savePhotos() {
+            localStorage.setItem('eventPhotos', JSON.stringify(eventPhotos));
+        }
+
+        // Admin Login
+        function showAdminLogin() {
+            const password = prompt('Digite a senha de administrador:');
+            if (password === 'admin123') {
+                isAdmin = true;
+                alert('Login realizado com sucesso! Agora você pode adicionar fotos aos eventos.');
+                const adminControls = document.getElementById('admin-controls');
+                if (adminControls) {
+                    adminControls.classList.remove('hidden');
+                }
+            } else if (password !== null) {
+                alert('Senha incorreta!');
+            }
+        }
+
+        // Open Event Gallery Modal
+        function openEventGalleryModal(eventId) {
+            currentEvent = eventId;
+            const eventNames = {
+                'sao-joao': 'São João de Arapiraca',
+                'festival-liberdade': 'Festival da Liberdade e Juventude'
+            };
+            
+            const modal = document.createElement('div');
+            modal.id = 'event-gallery-modal';
+            modal.className = 'fixed inset-0 bg-black bg-opacity-90 flex items-center justify-center z-50 p-4';
+            modal.innerHTML = `
+                <div class="bg-gray-900 p-8 rounded-2xl max-w-7xl w-full max-h-screen overflow-y-auto">
+                    <div class="flex justify-between items-center mb-8">
+                        <h2 class="text-3xl font-bold text-yellow-400">
+                            <i class="fas fa-images mr-3"></i>Galeria - ${eventNames[eventId]}
+                        </h2>
+                        <div class="flex space-x-4">
+                            <button id="modal-admin-controls" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm ${isAdmin ? '' : 'hidden'}" onclick="showModalUploadForm()">
+                                <i class="fas fa-plus mr-2"></i>Adicionar Foto
+                            </button>
+                            <button onclick="closeEventGalleryModal()" class="bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-lg font-semibold">
+                                <i class="fas fa-times mr-2"></i>Fechar
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Upload Form (Admin Only) -->
+                    <div id="modal-upload-form" class="bg-gray-800 p-6 rounded-lg mb-6 hidden">
+                        <h4 class="text-lg font-bold mb-4 text-yellow-400">Adicionar Nova Foto</h4>
+                        
+                        <!-- Upload Method Tabs -->
+                        <div class="flex mb-6 bg-gray-700 rounded-lg p-1">
+                            <button onclick="switchModalPhotoTab('url')" id="modal-photo-tab-url" class="flex-1 py-2 px-4 rounded text-sm font-medium bg-blue-600 text-white">
+                                🔗 URL da Imagem
+                            </button>
+                            <button onclick="switchModalPhotoTab('upload')" id="modal-photo-tab-upload" class="flex-1 py-2 px-4 rounded text-sm font-medium text-gray-300 hover:text-white">
+                                📁 Upload do Computador
+                            </button>
+                        </div>
+                        
+                        <!-- URL Tab -->
+                        <div id="modal-photo-content-url" class="modal-photo-tab-content">
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">URL da Imagem:</label>
+                                    <input type="url" id="modal-photo-url" class="w-full p-3 rounded bg-gray-700 text-white border border-gray-600" placeholder="https://exemplo.com/foto.jpg">
+                                    <p class="text-xs text-gray-400 mt-1">Cole o link direto da imagem</p>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Título da Foto:</label>
+                                    <input type="text" id="modal-photo-title" class="w-full p-3 rounded bg-gray-700 text-white border border-gray-600" placeholder="Ex: Palco Principal">
+                                </div>
+                                <div class="md:col-span-2">
+                                    <label class="block text-sm font-medium mb-2">Descrição:</label>
+                                    <input type="text" id="modal-photo-description" class="w-full p-3 rounded bg-gray-700 text-white border border-gray-600" placeholder="Ex: Show da banda principal">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Upload Tab -->
+                        <div id="modal-photo-content-upload" class="modal-photo-tab-content hidden">
+                            <div class="mb-4">
+                                <div class="modal-photo-upload-area border-2 border-dashed border-gray-600 rounded-lg p-6 text-center cursor-pointer hover:border-blue-500 transition-all" onclick="document.getElementById('modal-photo-file-input').click()">
+                                    <i class="fas fa-cloud-upload-alt text-4xl text-blue-400 mb-3"></i>
+                                    <p class="text-white font-medium mb-2">Clique para selecionar uma imagem</p>
+                                    <p class="text-gray-400 text-sm mb-2">ou arraste e solte aqui</p>
+                                    <p class="text-gray-500 text-xs">JPG, PNG, GIF, WebP (máx. 10MB)</p>
+                                </div>
+                                <input type="file" id="modal-photo-file-input" accept="image/jpeg,image/png,image/gif,image/webp" class="hidden">
+                            </div>
+                            
+                            <!-- Image Preview -->
+                            <div id="modal-photo-preview" class="hidden mb-4">
+                                <div class="bg-gray-700 rounded-lg p-4">
+                                    <img id="modal-preview-image" class="w-full max-h-64 object-cover rounded mb-3" alt="Preview">
+                                    <p id="modal-photo-file-name" class="text-sm text-gray-300 mb-2"></p>
+                                    <div class="text-xs text-green-400">
+                                        <i class="fas fa-check-circle mr-1"></i>
+                                        Imagem válida! Preencha os campos abaixo.
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Título da Foto:</label>
+                                    <input type="text" id="modal-photo-title-upload" class="w-full p-3 rounded bg-gray-700 text-white border border-gray-600" placeholder="Ex: Palco Principal">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Descrição:</label>
+                                    <input type="text" id="modal-photo-description-upload" class="w-full p-3 rounded bg-gray-700 text-white border border-gray-600" placeholder="Ex: Show da banda principal">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Action Buttons -->
+                        <div class="flex items-end mt-6 space-x-3">
+                            <button onclick="addModalPhoto()" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded font-semibold">
+                                <i class="fas fa-save mr-2"></i>Salvar Foto
+                            </button>
+                            <button onclick="hideModalUploadForm()" class="bg-gray-600 hover:bg-gray-700 text-white px-6 py-3 rounded font-semibold">
+                                <i class="fas fa-times mr-2"></i>Cancelar
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Gallery Grid -->
+                    <div id="modal-gallery-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Photos will be loaded here -->
+                    </div>
+                    
+                    <!-- Empty State -->
+                    <div id="modal-empty-gallery" class="text-center py-12 hidden">
+                        <i class="fas fa-images text-6xl text-gray-400 mb-4"></i>
+                        <h4 class="text-xl font-bold text-gray-400 mb-2">Nenhuma foto ainda</h4>
+                        <p class="text-gray-500">As fotos deste evento aparecerão aqui</p>
+                        ${isAdmin ? `
+                        <button onclick="showModalUploadForm()" class="mt-4 bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-semibold">
+                            <i class="fas fa-plus mr-2"></i>Adicionar Primeira Foto
+                        </button>` : ''}
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+            
+            loadModalGalleryPhotos();
+            setupModalPhotoUploadHandlers();
+        }
+
+        // Show Event Gallery (Legacy - keeping for compatibility)
+        function showEventGallery(eventId) {
+            openEventGalleryModal(eventId);
+        }
+
+        // Show Quick Gallery (from page 3)
+        function showQuickGallery(eventId) {
+            // Scroll to page 2 first
+            goToPage(2);
+            
+            // Wait for scroll animation to complete, then show gallery
+            setTimeout(() => {
+                showEventGallery(eventId);
+            }, 800);
+        }
+
+        // Load Gallery Photos
+        function loadGalleryPhotos() {
+            const photos = eventPhotos[currentEvent] || [];
+            const grid = document.getElementById('gallery-grid');
+            const emptyState = document.getElementById('empty-gallery');
+            
+            if (photos.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+                grid.innerHTML = photos.map((photo, index) => `
+                    <div class="gallery-item bg-gray-800 rounded-lg overflow-hidden">
+                        <div class="w-full h-48 bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center relative overflow-hidden">
+                            <img src="${photo.url}" alt="${photo.title}" class="w-full h-full object-cover absolute inset-0 opacity-0 transition-opacity duration-300" 
+                                 onload="this.style.opacity='1'; this.parentElement.querySelector('.loading-placeholder').style.display='none';" 
+                                 onerror="this.parentElement.querySelector('.loading-placeholder').style.display='none'; this.parentElement.querySelector('.error-placeholder').style.display='flex';">
+                            <div class="loading-placeholder flex flex-col items-center justify-center text-white text-center p-4 absolute inset-0 z-10">
+                                <i class="fas fa-spinner fa-spin text-4xl mb-2 opacity-75"></i>
+                                <p class="text-sm opacity-75">Carregando imagem...</p>
+                            </div>
+                            <div class="error-placeholder flex-col items-center justify-center text-white text-center p-4 absolute inset-0 z-10" style="display: none;">
+                                <i class="fas fa-exclamation-triangle text-4xl mb-2 opacity-50"></i>
+                                <p class="text-sm opacity-75">Erro ao carregar</p>
+                                <p class="text-xs opacity-50 mt-1">Verifique se a URL está correta</p>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <h4 class="font-semibold text-white mb-2">${photo.title}</h4>
+                            <p class="text-gray-300 text-sm mb-3">${photo.description}</p>
+                            <div class="text-xs text-gray-400 mb-3">
+                                <i class="fas fa-link mr-1"></i>
+                                <a href="${photo.url}" target="_blank" class="hover:text-blue-400 break-all">${photo.url.length > 40 ? photo.url.substring(0, 40) + '...' : photo.url}</a>
+                            </div>
+                            ${isAdmin ? `<button onclick="removePhoto(${index})" class="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded text-sm"><i class="fas fa-trash mr-1"></i>Remover</button>` : ''}
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Show Upload Form
+        function showUploadForm() {
+            document.getElementById('upload-form').classList.remove('hidden');
+        }
+
+        // Hide Upload Form
+        function hideUploadForm() {
+            document.getElementById('upload-form').classList.add('hidden');
+            
+            // Reset URL tab
+            const urlInput = document.getElementById('photo-url');
+            const titleInput = document.getElementById('photo-title');
+            const descriptionInput = document.getElementById('photo-description');
+            if (urlInput) urlInput.value = '';
+            if (titleInput) titleInput.value = '';
+            if (descriptionInput) descriptionInput.value = '';
+            
+            // Reset Upload tab
+            const fileInput = document.getElementById('photo-file-input');
+            const titleUploadInput = document.getElementById('photo-title-upload');
+            const descriptionUploadInput = document.getElementById('photo-description-upload');
+            const preview = document.getElementById('photo-preview');
+            
+            if (fileInput) fileInput.value = '';
+            if (titleUploadInput) titleUploadInput.value = '';
+            if (descriptionUploadInput) descriptionUploadInput.value = '';
+            if (preview) preview.classList.add('hidden');
+            
+            // Reset to URL tab
+            switchPhotoTab('url');
+        }
+
+        // Switch Photo Tab
+        function switchPhotoTab(tabName) {
+            // Update tab buttons
+            document.querySelectorAll('[id^="photo-tab-"]').forEach(tab => {
+                tab.classList.remove('bg-blue-600', 'text-white');
+                tab.classList.add('text-gray-300');
+            });
+            document.getElementById(`photo-tab-${tabName}`).classList.add('bg-blue-600', 'text-white');
+            document.getElementById(`photo-tab-${tabName}`).classList.remove('text-gray-300');
+            
+            // Show/hide tab content
+            document.querySelectorAll('.photo-tab-content').forEach(tab => tab.classList.add('hidden'));
+            document.getElementById(`photo-content-${tabName}`).classList.remove('hidden');
+        }
+
+        // Handle Photo File Selection
+        function handlePhotoFileSelect(event) {
+            const file = event.target.files[0];
+            if (file) {
+                displayPhotoPreview(file);
+            }
+        }
+
+        // Display Photo Preview
+        function displayPhotoPreview(file) {
+            const preview = document.getElementById('photo-preview');
+            const image = document.getElementById('preview-image');
+            const fileName = document.getElementById('photo-file-name');
+            
+            // Validar tipo de arquivo
+            if (!file.type.startsWith('image/')) {
+                alert('❌ Por favor, selecione apenas arquivos de imagem!');
+                return;
+            }
+            
+            // Validar tamanho (10MB)
+            if (file.size > 10 * 1024 * 1024) {
+                alert('❌ Arquivo muito grande! Máximo permitido: 10MB');
+                return;
+            }
+            
+            // Criar URL do objeto
+            const imageUrl = URL.createObjectURL(file);
+            image.src = imageUrl;
+            fileName.textContent = `📁 ${file.name} (${(file.size / 1024 / 1024).toFixed(1)}MB)`;
+            
+            // Mostrar preview
+            preview.classList.remove('hidden');
+            
+            // Auto-preencher título com nome do arquivo (sem extensão)
+            const titleInput = document.getElementById('photo-title-upload');
+            if (titleInput && !titleInput.value) {
+                const nameWithoutExt = file.name.replace(/\.[^/.]+$/, "");
+                titleInput.value = nameWithoutExt;
+            }
+        }
+
+        // Add Photo
+        function addPhoto() {
+            const activeTab = document.querySelector('.photo-tab-content:not(.hidden)').id;
+            
+            let photoUrl = '';
+            let title = '';
+            let description = '';
+            
+            if (activeTab === 'photo-content-url') {
+                // URL Tab
+                const urlInput = document.getElementById('photo-url');
+                const titleInput = document.getElementById('photo-title');
+                const descriptionInput = document.getElementById('photo-description');
+                
+                if (!urlInput || !titleInput || !descriptionInput) {
+                    alert('Erro: Campos não encontrados!');
+                    return;
+                }
+                
+                photoUrl = urlInput.value.trim();
+                title = titleInput.value.trim();
+                description = descriptionInput.value.trim();
+                
+                if (!photoUrl || !title || !description) {
+                    alert('Por favor, preencha todos os campos!');
+                    return;
+                }
+                
+                // Validar se é uma URL válida
+                try {
+                    new URL(photoUrl);
+                } catch (e) {
+                    alert('Por favor, insira uma URL válida para a imagem!');
+                    return;
+                }
+                
+            } else if (activeTab === 'photo-content-upload') {
+                // Upload Tab
+                const fileInput = document.getElementById('photo-file-input');
+                const titleInput = document.getElementById('photo-title-upload');
+                const descriptionInput = document.getElementById('photo-description-upload');
+                
+                if (!fileInput || !titleInput || !descriptionInput) {
+                    alert('Erro: Campos não encontrados!');
+                    return;
+                }
+                
+                if (!fileInput.files || !fileInput.files[0]) {
+                    alert('Por favor, selecione uma imagem primeiro!');
+                    return;
+                }
+                
+                title = titleInput.value.trim();
+                description = descriptionInput.value.trim();
+                
+                if (!title || !description) {
+                    alert('Por favor, preencha o título e descrição!');
+                    return;
+                }
+                
+                // Criar URL do objeto para a imagem
+                const file = fileInput.files[0];
+                photoUrl = URL.createObjectURL(file);
+            }
+            
+            if (!eventPhotos[currentEvent]) {
+                eventPhotos[currentEvent] = [];
+            }
+            
+            eventPhotos[currentEvent].push({
+                url: photoUrl,
+                title: title,
+                description: description,
+                date: new Date().toISOString(),
+                type: activeTab === 'photo-content-upload' ? 'file' : 'url'
+            });
+            
+            savePhotos();
+            loadGalleryPhotos();
+            hideUploadForm();
+            
+            const message = activeTab === 'photo-content-upload' ? 
+                '✅ Foto do computador adicionada com sucesso!' : 
+                '✅ Foto da URL adicionada com sucesso!';
+            alert(message);
+        }
+
+        // Remove Photo
+        function removePhoto(index) {
+            if (confirm('Tem certeza que deseja remover esta foto?')) {
+                eventPhotos[currentEvent].splice(index, 1);
+                savePhotos();
+                loadGalleryPhotos();
+                alert('Foto removida com sucesso!');
+            }
+        }
+
+        // Close Gallery
+        function closeGallery() {
+            document.getElementById('gallery-container').classList.add('hidden');
+            hideUploadForm();
+        }
+
+        // Admin Modal
+        function showAdminModal() {
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
+            modal.innerHTML = `
+                <div class="bg-gray-800 p-8 rounded-lg max-w-md w-full mx-4">
+                    <h3 class="text-2xl font-bold text-yellow-400 mb-6 text-center">Login Administrador</h3>
+                    <input type="password" id="admin-password" class="w-full p-3 rounded bg-gray-700 text-white border border-gray-600 mb-4" placeholder="Digite a senha" onkeypress="if(event.key==='Enter') checkAdminPassword()">
+                    <div class="flex space-x-4">
+                        <button onclick="checkAdminPassword()" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-3 rounded font-semibold">Entrar</button>
+                        <button onclick="closeAdminModal()" class="flex-1 bg-gray-600 hover:bg-gray-700 text-white py-3 rounded font-semibold">Cancelar</button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+            document.getElementById('admin-password').focus();
+        }
+
+        function checkAdminPassword() {
+            const passwordInput = document.getElementById('admin-password');
+            if (!passwordInput) {
+                alert('Erro: Campo de senha não encontrado!');
+                return;
+            }
+            
+            const password = passwordInput.value;
+            if (password === 'admin123') {
+                isAdmin = true;
+                alert('Login realizado com sucesso! Agora você pode adicionar fotos aos eventos e vídeos aos celulares.');
+                closeAdminModal();
+                
+                // Mostrar controles admin se a galeria estiver aberta
+                const galleryContainer = document.getElementById('gallery-container');
+                const adminControls = document.getElementById('admin-controls');
+                
+                if (galleryContainer && adminControls && !galleryContainer.classList.contains('hidden')) {
+                    adminControls.classList.remove('hidden');
+                }
+                
+                // Mostrar indicadores de admin nos celulares
+                showAdminIndicators();
+            } else {
+                alert('Senha incorreta! Tente novamente.');
+                passwordInput.value = '';
+                passwordInput.focus();
+            }
+        }
+
+        function closeAdminModal() {
+            const modal = document.querySelector('.fixed.inset-0');
+            if (modal) {
+                modal.remove();
+            }
+        }
+
+        // Modal Gallery Functions
+        function closeEventGalleryModal() {
+            const modal = document.getElementById('event-gallery-modal');
+            if (modal) {
+                modal.remove();
+            }
+        }
+
+        function loadModalGalleryPhotos() {
+            const photos = eventPhotos[currentEvent] || [];
+            const grid = document.getElementById('modal-gallery-grid');
+            const emptyState = document.getElementById('modal-empty-gallery');
+            
+            if (photos.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+                grid.innerHTML = photos.map((photo, index) => `
+                    <div class="gallery-item bg-gray-800 rounded-lg overflow-hidden">
+                        <div class="w-full h-48 bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center relative overflow-hidden">
+                            <img src="${photo.url}" alt="${photo.title}" class="w-full h-full object-cover absolute inset-0 opacity-0 transition-opacity duration-300" 
+                                 onload="this.style.opacity='1'; this.parentElement.querySelector('.loading-placeholder').style.display='none';" 
+                                 onerror="this.parentElement.querySelector('.loading-placeholder').style.display='none'; this.parentElement.querySelector('.error-placeholder').style.display='flex';">
+                            <div class="loading-placeholder flex flex-col items-center justify-center text-white text-center p-4 absolute inset-0 z-10">
+                                <i class="fas fa-spinner fa-spin text-4xl mb-2 opacity-75"></i>
+                                <p class="text-sm opacity-75">Carregando imagem...</p>
+                            </div>
+                            <div class="error-placeholder flex-col items-center justify-center text-white text-center p-4 absolute inset-0 z-10" style="display: none;">
+                                <i class="fas fa-exclamation-triangle text-4xl mb-2 opacity-50"></i>
+                                <p class="text-sm opacity-75">Erro ao carregar</p>
+                                <p class="text-xs opacity-50 mt-1">Verifique se a URL está correta</p>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <h4 class="font-semibold text-white mb-2">${photo.title}</h4>
+                            <p class="text-gray-300 text-sm mb-3">${photo.description}</p>
+                            <div class="text-xs text-gray-400 mb-3">
+                                <i class="fas fa-link mr-1"></i>
+                                <a href="${photo.url}" target="_blank" class="hover:text-blue-400 break-all">${photo.url.length > 40 ? photo.url.substring(0, 40) + '...' : photo.url}</a>
+                            </div>
+                            ${isAdmin ? `<button onclick="removeModalPhoto(${index})" class="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded text-sm"><i class="fas fa-trash mr-1"></i>Remover</button>` : ''}
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function showModalUploadForm() {
+            document.getElementById('modal-upload-form').classList.remove('hidden');
+        }
+
+        function hideModalUploadForm() {
+            document.getElementById('modal-upload-form').classList.add('hidden');
+            
+            // Reset URL tab
+            const urlInput = document.getElementById('modal-photo-url');
+            const titleInput = document.getElementById('modal-photo-title');
+            const descriptionInput = document.getElementById('modal-photo-description');
+            if (urlInput) urlInput.value = '';
+            if (titleInput) titleInput.value = '';
+            if (descriptionInput) descriptionInput.value = '';
+            
+            // Reset Upload tab
+            const fileInput = document.getElementById('modal-photo-file-input');
+            const titleUploadInput = document.getElementById('modal-photo-title-upload');
+            const descriptionUploadInput = document.getElementById('modal-photo-description-upload');
+            const preview = document.getElementById('modal-photo-preview');
+            
+            if (fileInput) fileInput.value = '';
+            if (titleUploadInput) titleUploadInput.value = '';
+            if (descriptionUploadInput) descriptionUploadInput.value = '';
+            if (preview) preview.classList.add('hidden');
+            
+            // Reset to URL tab
+            switchModalPhotoTab('url');
+        }
+
+        function switchModalPhotoTab(tabName) {
+            // Update tab buttons
+            document.querySelectorAll('[id^="modal-photo-tab-"]').forEach(tab => {
+                tab.classList.remove('bg-blue-600', 'text-white');
+                tab.classList.add('text-gray-300');
+            });
+            document.getElementById(`modal-photo-tab-${tabName}`).classList.add('bg-blue-600', 'text-white');
+            document.getElementById(`modal-photo-tab-${tabName}`).classList.remove('text-gray-300');
+            
+            // Show/hide tab content
+            document.querySelectorAll('.modal-photo-tab-content').forEach(tab => tab.classList.add('hidden'));
+            document.getElementById(`modal-photo-content-${tabName}`).classList.remove('hidden');
+        }
+
+        function addModalPhoto() {
+            const activeTab = document.querySelector('.modal-photo-tab-content:not(.hidden)').id;
+            
+            let photoUrl = '';
+            let title = '';
+            let description = '';
+            
+            if (activeTab === 'modal-photo-content-url') {
+                // URL Tab
+                const urlInput = document.getElementById('modal-photo-url');
+                const titleInput = document.getElementById('modal-photo-title');
+                const descriptionInput = document.getElementById('modal-photo-description');
+                
+                if (!urlInput || !titleInput || !descriptionInput) {
+                    alert('Erro: Campos não encontrados!');
+                    return;
+                }
+                
+                photoUrl = urlInput.value.trim();
+                title = titleInput.value.trim();
+                description = descriptionInput.value.trim();
+                
+                if (!photoUrl || !title || !description) {
+                    alert('Por favor, preencha todos os campos!');
+                    return;
+                }
+                
+                // Validar se é uma URL válida
+                try {
+                    new URL(photoUrl);
+                } catch (e) {
+                    alert('Por favor, insira uma URL válida para a imagem!');
+                    return;
+                }
+                
+            } else if (activeTab === 'modal-photo-content-upload') {
+                // Upload Tab
+                const fileInput = document.getElementById('modal-photo-file-input');
+                const titleInput = document.getElementById('modal-photo-title-upload');
+                const descriptionInput = document.getElementById('modal-photo-description-upload');
+                
+                if (!fileInput || !titleInput || !descriptionInput) {
+                    alert('Erro: Campos não encontrados!');
+                    return;
+                }
+                
+                if (!fileInput.files || !fileInput.files[0]) {
+                    alert('Por favor, selecione uma imagem primeiro!');
+                    return;
+                }
+                
+                title = titleInput.value.trim();
+                description = descriptionInput.value.trim();
+                
+                if (!title || !description) {
+                    alert('Por favor, preencha o título e descrição!');
+                    return;
+                }
+                
+                // Criar URL do objeto para a imagem
+                const file = fileInput.files[0];
+                photoUrl = URL.createObjectURL(file);
+            }
+            
+            if (!eventPhotos[currentEvent]) {
+                eventPhotos[currentEvent] = [];
+            }
+            
+            eventPhotos[currentEvent].push({
+                url: photoUrl,
+                title: title,
+                description: description,
+                date: new Date().toISOString(),
+                type: activeTab === 'modal-photo-content-upload' ? 'file' : 'url'
+            });
+            
+            savePhotos();
+            loadModalGalleryPhotos();
+            hideModalUploadForm();
+            
+            const message = activeTab === 'modal-photo-content-upload' ? 
+                '✅ Foto do computador adicionada com sucesso!' : 
+                '✅ Foto da URL adicionada com sucesso!';
+            alert(message);
+        }
+
+        function removeModalPhoto(index) {
+            if (confirm('Tem certeza que deseja remover esta foto?')) {
+                eventPhotos[currentEvent].splice(index, 1);
+                savePhotos();
+                loadModalGalleryPhotos();
+                alert('Foto removida com sucesso!');
+            }
+        }
+
+        function setupModalPhotoUploadHandlers() {
+            // File input handler
+            const fileInput = document.getElementById('modal-photo-file-input');
+            if (fileInput) {
+                fileInput.addEventListener('change', handleModalPhotoFileSelect);
+            }
+            
+            // Drag and drop handlers
+            const uploadArea = document.querySelector('.modal-photo-upload-area');
+            if (uploadArea) {
+                uploadArea.addEventListener('dragover', handleModalPhotoDragOver);
+                uploadArea.addEventListener('drop', handleModalPhotoDrop);
+                uploadArea.addEventListener('dragleave', handleModalPhotoDragLeave);
+            }
+        }
+
+        function handleModalPhotoFileSelect(event) {
+            const file = event.target.files[0];
+            if (file) {
+                displayModalPhotoPreview(file);
+            }
+        }
+
+        function handleModalPhotoDragOver(event) {
+            event.preventDefault();
+            event.currentTarget.classList.add('border-blue-500', 'bg-blue-900', 'bg-opacity-20');
+        }
+
+        function handleModalPhotoDragLeave(event) {
+            event.preventDefault();
+            event.currentTarget.classList.remove('border-blue-500', 'bg-blue-900', 'bg-opacity-20');
+        }
+
+        function handleModalPhotoDrop(event) {
+            event.preventDefault();
+            event.currentTarget.classList.remove('border-blue-500', 'bg-blue-900', 'bg-opacity-20');
+            
+            const file = event.dataTransfer.files[0];
+            if (file && file.type.startsWith('image/')) {
+                // Simular seleção no input
+                const fileInput = document.getElementById('modal-photo-file-input');
+                if (fileInput) {
+                    const dataTransfer = new DataTransfer();
+                    dataTransfer.items.add(file);
+                    fileInput.files = dataTransfer.files;
+                    displayModalPhotoPreview(file);
+                }
+            } else {
+                alert('❌ Por favor, solte apenas arquivos de imagem!');
+            }
+        }
+
+        function displayModalPhotoPreview(file) {
+            const preview = document.getElementById('modal-photo-preview');
+            const image = document.getElementById('modal-preview-image');
+            const fileName = document.getElementById('modal-photo-file-name');
+            
+            // Validar tipo de arquivo
+            if (!file.type.startsWith('image/')) {
+                alert('❌ Por favor, selecione apenas arquivos de imagem!');
+                return;
+            }
+            
+            // Validar tamanho (10MB)
+            if (file.size > 10 * 1024 * 1024) {
+                alert('❌ Arquivo muito grande! Máximo permitido: 10MB');
+                return;
+            }
+            
+            // Criar URL do objeto
+            const imageUrl = URL.createObjectURL(file);
+            image.src = imageUrl;
+            fileName.textContent = `📁 ${file.name} (${(file.size / 1024 / 1024).toFixed(1)}MB)`;
+            
+            // Mostrar preview
+            preview.classList.remove('hidden');
+            
+            // Auto-preencher título com nome do arquivo (sem extensão)
+            const titleInput = document.getElementById('modal-photo-title-upload');
+            if (titleInput && !titleInput.value) {
+                const nameWithoutExt = file.name.replace(/\.[^/.]+$/, "");
+                titleInput.value = nameWithoutExt;
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            loadPhotos();
+            loadPhoneVideos();
+            loadMainPhoneVideo();
+            loadSavedVideos();
+            setupPhotoUploadHandlers();
+        });
+
+        // Setup Photo Upload Handlers
+        function setupPhotoUploadHandlers() {
+            // File input handler
+            const fileInput = document.getElementById('photo-file-input');
+            if (fileInput) {
+                fileInput.addEventListener('change', handlePhotoFileSelect);
+            }
+            
+            // Drag and drop handlers
+            const uploadArea = document.querySelector('.photo-upload-area');
+            if (uploadArea) {
+                uploadArea.addEventListener('dragover', handlePhotoDragOver);
+                uploadArea.addEventListener('drop', handlePhotoDrop);
+                uploadArea.addEventListener('dragleave', handlePhotoDragLeave);
+            }
+        }
+
+        // Photo Drag and Drop Handlers
+        function handlePhotoDragOver(event) {
+            event.preventDefault();
+            event.currentTarget.classList.add('border-blue-500', 'bg-blue-900', 'bg-opacity-20');
+        }
+
+        function handlePhotoDragLeave(event) {
+            event.preventDefault();
+            event.currentTarget.classList.remove('border-blue-500', 'bg-blue-900', 'bg-opacity-20');
+        }
+
+        function handlePhotoDrop(event) {
+            event.preventDefault();
+            event.currentTarget.classList.remove('border-blue-500', 'bg-blue-900', 'bg-opacity-20');
+            
+            const file = event.dataTransfer.files[0];
+            if (file && file.type.startsWith('image/')) {
+                // Simular seleção no input
+                const fileInput = document.getElementById('photo-file-input');
+                if (fileInput) {
+                    const dataTransfer = new DataTransfer();
+                    dataTransfer.items.add(file);
+                    fileInput.files = dataTransfer.files;
+                    displayPhotoPreview(file);
+                }
+            } else {
+                alert('❌ Por favor, solte apenas arquivos de imagem!');
+            }
+        }
+
+        // Load main phone video from localStorage
+        function loadMainPhoneVideo() {
+            const saved = localStorage.getItem('phoneVideos');
+            if (saved) {
+                const videos = JSON.parse(saved);
+                if (videos['main']) {
+                    mainPhoneVideo = videos['main'];
+                }
+            }
+        }
+
+        // Show Statistics Details
+        function showStatDetails(platform) {
+            const details = {
+                website: {
+                    title: '📊 Estatísticas do Website',
+                    content: `
+                        <div class="space-y-4">
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="bg-blue-600 p-4 rounded-lg text-center">
+                                    <div class="text-2xl font-bold">1.2M</div>
+                                    <div class="text-sm">Visualizações/mês</div>
+                                </div>
+                                <div class="bg-blue-700 p-4 rounded-lg text-center">
+                                    <div class="text-2xl font-bold">450K</div>
+                                    <div class="text-sm">Usuários únicos</div>
+                                </div>
+                                <div class="bg-blue-800 p-4 rounded-lg text-center">
+                                    <div class="text-2xl font-bold">3.2min</div>
+                                    <div class="text-sm">Tempo médio</div>
+                                </div>
+                                <div class="bg-blue-900 p-4 rounded-lg text-center">
+                                    <div class="text-2xl font-bold">65%</div>
+                                    <div class="text-sm">Taxa retorno</div>
+                                </div>
+                            </div>
+                            <p class="text-sm text-gray-300">Portal líder em notícias da região com crescimento constante de audiência.</p>
+                        </div>
+                    `
+                },
+                instagram: {
+                    title: '📊 Estatísticas do Instagram',
+                    content: `
+                        <div class="space-y-4">
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="bg-pink-600 p-4 rounded-lg text-center">
+                                    <div class="text-2xl font-bold">272K</div>
+                                    <div class="text-sm">Seguidores</div>
+                                </div>
+                                <div class="bg-pink-700 p-4 rounded-lg text-center">
+                                    <div class="text-2xl font-bold">52M</div>
+                                    <div class="text-sm">Views mensais</div>
+                                </div>
+                                <div class="bg-pink-800 p-4 rounded-lg text-center">
+                                    <div class="text-2xl font-bold">8.5%</div>
+                                    <div class="text-sm">Taxa engajamento</div>
+                                </div>
+                                <div class="bg-pink-900 p-4 rounded-lg text-center">
+                                    <div class="text-2xl font-bold">15K</div>
+                                    <div class="text-sm">Curtidas/post</div>
+                                </div>
+                            </div>
+                            <p class="text-sm text-gray-300">Perfil com alta interação e alcance orgânico excepcional na região.</p>
+                        </div>
+                    `
+                },
+                facebook: {
+                    title: '📊 Estatísticas do Facebook',
+                    content: `
+                        <div class="space-y-4">
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="bg-blue-500 p-4 rounded-lg text-center">
+                                    <div class="text-2xl font-bold">145K</div>
+                                    <div class="text-sm">Seguidores</div>
+                                </div>
+                                <div class="bg-blue-600 p-4 rounded-lg text-center">
+                                    <div class="text-2xl font-bold">137K</div>
+                                    <div class="text-sm">Alcance mensal</div>
+                                </div>
+                                <div class="bg-blue-700 p-4 rounded-lg text-center">
+                                    <div class="text-2xl font-bold">6.2%</div>
+                                    <div class="text-sm">Taxa engajamento</div>
+                                </div>
+                                <div class="bg-blue-800 p-4 rounded-lg text-center">
+                                    <div class="text-2xl font-bold">2.5K</div>
+                                    <div class="text-sm">Interações/post</div>
+                                </div>
+                            </div>
+                            <p class="text-sm text-gray-300">Página com forte presença e credibilidade estabelecida na comunidade.</p>
+                        </div>
+                    `
+                },
+                radio: {
+                    title: '📊 Estatísticas da Rádio',
+                    content: `
+                        <div class="space-y-4">
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="bg-red-600 p-4 rounded-lg text-center">
+                                    <div class="text-2xl font-bold">#1</div>
+                                    <div class="text-sm">Ranking Ibope</div>
+                                </div>
+                                <div class="bg-red-700 p-4 rounded-lg text-center">
+                                    <div class="text-2xl font-bold">18h-19h</div>
+                                    <div class="text-sm">Horário nobre</div>
+                                </div>
+                                <div class="bg-red-800 p-4 rounded-lg text-center">
+                                    <div class="text-2xl font-bold">85%</div>
+                                    <div class="text-sm">Share audiência</div>
+                                </div>
+                                <div class="bg-red-900 p-4 rounded-lg text-center">
+                                    <div class="text-2xl font-bold">200K</div>
+                                    <div class="text-sm">Ouvintes/dia</div>
+                                </div>
+                            </div>
+                            <p class="text-sm text-gray-300">Líder absoluto em audiência no horário nobre segundo Kantar Ibope.</p>
+                        </div>
+                    `
+                }
+            };
+
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4';
+            modal.innerHTML = `
+                <div class="bg-gray-800 p-8 rounded-lg max-w-2xl w-full mx-4 max-h-96 overflow-y-auto">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-2xl font-bold text-yellow-400">${details[platform].title}</h3>
+                        <button onclick="closeStatModal()" class="text-gray-400 hover:text-white text-2xl">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    ${details[platform].content}
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        function closeStatModal() {
+            const modal = document.querySelector('.fixed.inset-0.bg-black.bg-opacity-50');
+            if (modal) {
+                modal.remove();
+            }
+        }
+
+
+
+        // Phone Video System
+        let phoneVideos = {};
+        let currentPhoneId = null;
+
+        // Load phone videos from localStorage
+        function loadPhoneVideos() {
+            const saved = localStorage.getItem('phoneVideos');
+            if (saved) {
+                phoneVideos = JSON.parse(saved);
+                // Apply saved videos to phones
+                Object.keys(phoneVideos).forEach(phoneId => {
+                    const video = phoneVideos[phoneId];
+                    if (video) {
+                        setVideoInPhone(phoneId, video.src, video.type, video.title);
+                    }
+                });
+            }
+        }
+
+        // Save phone videos to localStorage
+        function savePhoneVideos() {
+            localStorage.setItem('phoneVideos', JSON.stringify(phoneVideos));
+        }
+
+        // Handle phone click
+        function handlePhoneClick(phoneId) {
+            if (!isAdmin) {
+                alert('Apenas administradores podem adicionar vídeos aos celulares. Faça login como admin primeiro.');
+                return;
+            }
+            currentPhoneId = phoneId;
+            showVideoUploadModal();
+        }
+
+        // Set video in small phone (for gallery)
+        function setVideoInSmallPhone(phoneId, src, type, title = '') {
+            const container = document.getElementById(`video-container-phone-${phoneId}`);
+            if (!container) return;
+
+            const phoneTypes = {
+                1: 'Stories',
+                2: 'Feed Post', 
+                3: 'Reels',
+                4: 'Live',
+                5: 'IGTV',
+                6: 'Enquetes'
+            };
+
+            if (type === 'youtube') {
+                container.innerHTML = `
+                    <div class="absolute inset-2 rounded-lg overflow-hidden">
+                        <iframe src="${src}" class="w-full h-full" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    ${isAdmin ? `
+                    <div class="absolute top-1 right-1 z-20">
+                        <button onclick="removeVideoFromSmallPhone(${phoneId})" class="bg-red-600 hover:bg-red-700 text-white p-1 rounded text-xs">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>` : ''}
+                `;
+            } else if (type === 'url') {
+                container.innerHTML = `
+                    <div class="absolute inset-2 rounded-lg overflow-hidden">
+                        <video controls muted autoplay loop class="w-full h-full object-cover" style="display: block;" 
+                               onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                            <source src="${src}" type="video/mp4">
+                        </video>
+                        <iframe src="${src}" class="w-full h-full" frameborder="0" allowfullscreen style="display: none;"></iframe>
+                    </div>
+                    ${isAdmin ? `
+                    <div class="absolute top-1 right-1 z-20">
+                        <button onclick="removeVideoFromSmallPhone(${phoneId})" class="bg-red-600 hover:bg-red-700 text-white p-1 rounded text-xs">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>` : ''}
+                `;
+            } else {
+                container.innerHTML = `
+                    <div class="absolute inset-2 rounded-lg overflow-hidden">
+                        <video controls muted autoplay loop class="w-full h-full object-cover">
+                            <source src="${src}" type="video/mp4">
+                        </video>
+                    </div>
+                    ${isAdmin ? `
+                    <div class="absolute top-1 right-1 z-20">
+                        <button onclick="removeVideoFromSmallPhone(${phoneId})" class="bg-red-600 hover:bg-red-700 text-white p-1 rounded text-xs">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>` : ''}
+                `;
+            }
+
+            container.className = 'relative w-full h-full';
+
+            // Save to storage
+            phoneVideos6[phoneId] = {
+                src: src,
+                type: type,
+                title: title || phoneTypes[phoneId],
+                date: new Date().toISOString()
+            };
+            savePhoneVideos6();
+        }
+
+        // Remove video from small phone
+        function removeVideoFromSmallPhone(phoneId) {
+            if (!isAdmin) {
+                alert('Apenas administradores podem remover vídeos.');
+                return;
+            }
+
+            if (confirm('Tem certeza que deseja remover este vídeo?')) {
+                const container = document.getElementById(`video-container-phone-${phoneId}`);
+                const phoneTypes = {
+                    1: { icon: 'fas fa-play-circle', title: 'Stories' },
+                    2: { icon: 'fas fa-play-circle', title: 'Feed Post' },
+                    3: { icon: 'fas fa-video', title: 'Reels' },
+                    4: { icon: 'fas fa-broadcast-tower', title: 'Live' },
+                    5: { icon: 'fas fa-tv', title: 'IGTV' },
+                    6: { icon: 'fas fa-poll', title: 'Enquetes' }
+                };
+
+                const phoneType = phoneTypes[phoneId];
+                container.innerHTML = `
+                    <i class="${phoneType.icon} text-3xl mb-2"></i>
+                    <p class="text-sm font-bold">${phoneType.title}</p>
+                    <p class="text-xs">Seu Vídeo Aqui</p>
+                    <div id="admin-indicator-${phoneId}" class="${isAdmin ? '' : 'hidden'} mt-2 text-xs text-yellow-300">
+                        <i class="fas fa-edit"></i> Clique para editar
+                    </div>
+                `;
+                container.className = 'video-placeholder-small';
+
+                // Remove from storage
+                delete phoneVideos6[phoneId];
+                savePhoneVideos6();
+                
+                alert('✅ Vídeo removido com sucesso!');
+            }
+        }
+
+        // Show admin indicators when logged in
+        function showAdminIndicators() {
+            if (isAdmin) {
+                for (let i = 1; i <= 6; i++) {
+                    const indicator = document.getElementById(`admin-indicator-${i}`);
+                    if (indicator) {
+                        indicator.classList.remove('hidden');
+                    }
+                }
+                
+                // Mostrar controles admin no celular principal
+                const adminVideoControls = document.getElementById('admin-video-controls');
+                if (adminVideoControls) {
+                    adminVideoControls.classList.remove('hidden');
+                }
+            }
+        }
+
+        // Video Gallery System
+        let videoGalleryOpen = false;
+        let phoneVideos6 = {
+            1: null, // Stories
+            2: null, // Feed Post
+            3: null, // Reels
+            4: null, // Live
+            5: null, // IGTV
+            6: null  // Enquetes
+        };
+
+        // Abrir galeria de vídeos com 6 celulares
+        function openVideoGallery() {
+            videoGalleryOpen = true;
+            const modal = document.createElement('div');
+            modal.id = 'video-gallery-modal';
+            modal.className = 'fixed inset-0 bg-black bg-opacity-90 flex items-center justify-center z-50 p-4';
+            modal.innerHTML = `
+                <div class="bg-gray-900 p-8 rounded-2xl max-w-7xl w-full max-h-screen overflow-y-auto">
+                    <div class="flex justify-between items-center mb-8">
+                        <div>
+                            <h2 class="text-3xl font-bold text-white mb-2">
+                                <i class="fas fa-video text-yellow-400 mr-3"></i>
+                                Veja um Pouco de Nossas Coberturas
+                            </h2>
+                            <p class="text-gray-300">Exemplos reais dos eventos que já cobrimos</p>
+                        </div>
+                        <button onclick="closeVideoGallery()" class="bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-lg font-semibold">
+                            <i class="fas fa-times mr-2"></i>Fechar
+                        </button>
+                    </div>
+                    
+                    <!-- Grid de 6 Celulares -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        
+                        <!-- Celular 1: São João de Arapiraca -->
+                        <div class="text-center">
+                            <h3 class="text-xl font-bold text-yellow-400 mb-4">🎪 São João de Arapiraca</h3>
+                            <div class="phone-mockup-small cursor-pointer hover:scale-105 transition-all duration-300" onclick="handlePhoneClick(1)">
+                                <div class="phone-screen-small">
+                                    <div class="phone-notch-small"></div>
+                                    <div id="video-container-phone-1" class="video-placeholder-small">
+                                        <i class="fas fa-play-circle text-3xl mb-2"></i>
+                                        <p class="text-sm font-bold">Cobertura Completa</p>
+                                        <p class="text-xs">Vídeo do Evento</p>
+                                        <div id="admin-indicator-1" class="${isAdmin ? '' : 'hidden'} mt-2 text-xs text-yellow-300">
+                                            <i class="fas fa-edit"></i> Clique para editar
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Celular 2: Festival da Liberdade -->
+                        <div class="text-center">
+                            <h3 class="text-xl font-bold text-blue-400 mb-4">🎭 Festival da Liberdade</h3>
+                            <div class="phone-mockup-small cursor-pointer hover:scale-105 transition-all duration-300" onclick="handlePhoneClick(2)">
+                                <div class="phone-screen-small">
+                                    <div class="phone-notch-small"></div>
+                                    <div id="video-container-phone-2" class="video-placeholder-small">
+                                        <i class="fas fa-play-circle text-3xl mb-2"></i>
+                                        <p class="text-sm font-bold">Girau do Ponciano</p>
+                                        <p class="text-xs">Vídeo do Evento</p>
+                                        <div id="admin-indicator-2" class="${isAdmin ? '' : 'hidden'} mt-2 text-xs text-yellow-300">
+                                            <i class="fas fa-edit"></i> Clique para editar
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Celular 3: Entrevistas -->
+                        <div class="text-center">
+                            <h3 class="text-xl font-bold text-red-400 mb-4">🎤 Entrevistas Exclusivas</h3>
+                            <div class="phone-mockup-small cursor-pointer hover:scale-105 transition-all duration-300" onclick="handlePhoneClick(3)">
+                                <div class="phone-screen-small">
+                                    <div class="phone-notch-small"></div>
+                                    <div id="video-container-phone-3" class="video-placeholder-small">
+                                        <i class="fas fa-microphone text-3xl mb-2"></i>
+                                        <p class="text-sm font-bold">Bastidores</p>
+                                        <p class="text-xs">Vídeo do Evento</p>
+                                        <div id="admin-indicator-3" class="${isAdmin ? '' : 'hidden'} mt-2 text-xs text-yellow-300">
+                                            <i class="fas fa-edit"></i> Clique para editar
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Celular 4: Transmissões ao Vivo -->
+                        <div class="text-center">
+                            <h3 class="text-xl font-bold text-red-500 mb-4">🔴 Transmissões ao Vivo</h3>
+                            <div class="phone-mockup-small cursor-pointer hover:scale-105 transition-all duration-300" onclick="handlePhoneClick(4)">
+                                <div class="phone-screen-small">
+                                    <div class="phone-notch-small"></div>
+                                    <div id="video-container-phone-4" class="video-placeholder-small">
+                                        <i class="fas fa-broadcast-tower text-3xl mb-2"></i>
+                                        <p class="text-sm font-bold">Ao Vivo</p>
+                                        <p class="text-xs">Vídeo do Evento</p>
+                                        <div id="admin-indicator-4" class="${isAdmin ? '' : 'hidden'} mt-2 text-xs text-yellow-300">
+                                            <i class="fas fa-edit"></i> Clique para editar
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Celular 5: Shows e Apresentações -->
+                        <div class="text-center">
+                            <h3 class="text-xl font-bold text-purple-400 mb-4">🎵 Shows e Apresentações</h3>
+                            <div class="phone-mockup-small cursor-pointer hover:scale-105 transition-all duration-300" onclick="handlePhoneClick(5)">
+                                <div class="phone-screen-small">
+                                    <div class="phone-notch-small"></div>
+                                    <div id="video-container-phone-5" class="video-placeholder-small">
+                                        <i class="fas fa-music text-3xl mb-2"></i>
+                                        <p class="text-sm font-bold">Palco Principal</p>
+                                        <p class="text-xs">Vídeo do Evento</p>
+                                        <div id="admin-indicator-5" class="${isAdmin ? '' : 'hidden'} mt-2 text-xs text-yellow-300">
+                                            <i class="fas fa-edit"></i> Clique para editar
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Celular 6: Público e Ambiente -->
+                        <div class="text-center">
+                            <h3 class="text-xl font-bold text-green-400 mb-4">👥 Público e Ambiente</h3>
+                            <div class="phone-mockup-small cursor-pointer hover:scale-105 transition-all duration-300" onclick="handlePhoneClick(6)">
+                                <div class="phone-screen-small">
+                                    <div class="phone-notch-small"></div>
+                                    <div id="video-container-phone-6" class="video-placeholder-small">
+                                        <i class="fas fa-users text-3xl mb-2"></i>
+                                        <p class="text-sm font-bold">Multidão</p>
+                                        <p class="text-xs">Vídeo do Evento</p>
+                                        <div id="admin-indicator-6" class="${isAdmin ? '' : 'hidden'} mt-2 text-xs text-yellow-300">
+                                            <i class="fas fa-edit"></i> Clique para editar
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                    </div>
+                    
+                    <!-- Instruções -->
+                    <div class="mt-8 bg-gradient-to-r from-blue-900 to-purple-900 p-6 rounded-lg">
+                        <h4 class="text-lg font-bold text-yellow-400 mb-3">
+                            <i class="fas fa-info-circle mr-2"></i>Sobre Nossas Coberturas
+                        </h4>
+                        <div class="grid md:grid-cols-2 gap-4 text-sm text-gray-300">
+                            <div>
+                                <p class="mb-2">• <strong>Cobertura Completa:</strong> Do início ao fim do evento</p>
+                                <p class="mb-2">• <strong>Entrevistas Exclusivas:</strong> Com artistas e organizadores</p>
+                                <p>• <strong>Transmissões ao Vivo:</strong> Para quem não pode estar presente</p>
+                            </div>
+                            <div>
+                                <p class="mb-2">• <strong>Bastidores:</strong> O que acontece por trás das câmeras</p>
+                                <p class="mb-2">• <strong>Shows Completos:</strong> Principais apresentações</p>
+                                <p>• <strong>Ambiente Festivo:</strong> A energia do público</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+            
+            // Carregar vídeos salvos
+            loadSavedVideos();
+        }
+
+        // Fechar galeria de vídeos
+        function closeVideoGallery() {
+            const modal = document.getElementById('video-gallery-modal');
+            if (modal) {
+                modal.remove();
+            }
+            videoGalleryOpen = false;
+        }
+
+        // Carregar vídeos salvos nos celulares
+        function loadSavedVideos() {
+            const saved = localStorage.getItem('phoneVideos6');
+            if (saved) {
+                phoneVideos6 = JSON.parse(saved);
+                Object.keys(phoneVideos6).forEach(phoneId => {
+                    const video = phoneVideos6[phoneId];
+                    if (video) {
+                        setVideoInSmallPhone(phoneId, video.src, video.type, video.title);
+                    }
+                });
+            }
+        }
+
+        // Salvar vídeos dos celulares
+        function savePhoneVideos6() {
+            localStorage.setItem('phoneVideos6', JSON.stringify(phoneVideos6));
+        }
+
+        // Video Format Display Functions (Legacy - mantido para compatibilidade)
+        let currentVideoFormat = null;
+        let mainPhoneVideo = null;
+
+        function showVideoFormat(format) {
+            currentVideoFormat = format;
+            const menu = document.getElementById('video-menu');
+            const container = document.getElementById('selected-video-container');
+            const backButton = document.getElementById('back-button');
+            
+            menu.classList.add('hidden');
+            container.classList.remove('hidden');
+            backButton.classList.remove('hidden');
+            
+            const formats = {
+                'stories': {
+                    title: 'Stories',
+                    content: `
+                        <div class="h-full flex flex-col">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center">
+                                    <div class="w-6 h-6 bg-gradient-to-r from-pink-500 to-purple-500 rounded-full mr-2"></div>
+                                    <span class="text-white text-xs font-semibold">7segundos</span>
+                                </div>
+                                <div class="text-white text-xs">272K visualizações</div>
+                            </div>
+                            ${getVideoContent('Stories')}
+                        </div>
+                    `
+                },
+                'feed': {
+                    title: 'Feed Post',
+                    content: `
+                        <div class="h-full flex flex-col">
+                            <div class="flex items-center mb-3">
+                                <div class="w-6 h-6 bg-gradient-to-r from-pink-500 to-purple-500 rounded-full mr-2"></div>
+                                <span class="text-white text-xs font-semibold">7segundos</span>
+                            </div>
+                            ${getVideoContent('Feed Post')}
+                            <div class="flex justify-between text-white text-xs mt-3">
+                                <span>❤️ 15.2K</span>
+                                <span>💬 847</span>
+                                <span>📤 2.1K</span>
+                            </div>
+                        </div>
+                    `
+                },
+                'reels': {
+                    title: 'Reels',
+                    content: `
+                        <div class="h-full relative">
+                            <div class="absolute top-2 right-2 z-10">
+                                <div class="text-white text-right space-y-3">
+                                    <div class="text-center">❤️<br><span class="text-xs">25K</span></div>
+                                    <div class="text-center">💬<br><span class="text-xs">1.2K</span></div>
+                                    <div class="text-center">📤<br><span class="text-xs">3.5K</span></div>
+                                </div>
+                            </div>
+                            ${getVideoContent('Reels')}
+                            <div class="absolute bottom-2 left-2">
+                                <p class="text-white text-xs font-semibold">@7segundos</p>
+                                <p class="text-white text-xs">Cobertura do evento...</p>
+                            </div>
+                        </div>
+                    `
+                },
+                'live': {
+                    title: 'Live',
+                    content: `
+                        <div class="h-full flex flex-col">
+                            <div class="flex items-center mb-3">
+                                <div class="w-6 h-6 bg-gradient-to-r from-pink-500 to-purple-500 rounded-full mr-2"></div>
+                                <span class="text-white text-xs font-semibold">7segundos</span>
+                                <div class="bg-red-500 px-2 py-1 rounded ml-2">
+                                    <span class="text-white text-xs">AO VIVO</span>
+                                </div>
+                            </div>
+                            ${getVideoContent('Live')}
+                            <div class="bg-black bg-opacity-50 rounded p-2 mt-3">
+                                <p class="text-white text-xs">👥 5.2K assistindo</p>
+                                <p class="text-white text-xs">💬 Comentários ao vivo...</p>
+                            </div>
+                        </div>
+                    `
+                },
+                'igtv': {
+                    title: 'IGTV',
+                    content: `
+                        <div class="h-full flex flex-col">
+                            <div class="flex items-center mb-3">
+                                <div class="w-6 h-6 bg-gradient-to-r from-pink-500 to-purple-500 rounded-full mr-2"></div>
+                                <span class="text-white text-xs font-semibold">7segundos</span>
+                            </div>
+                            ${getVideoContent('IGTV')}
+                            <div class="mt-3">
+                                <p class="text-white text-xs font-semibold">Cobertura Completa</p>
+                                <p class="text-white text-xs">Melhores momentos do evento</p>
+                                <div class="flex justify-between text-white text-xs mt-2">
+                                    <span>👁️ 45K visualizações</span>
+                                    <span>⏱️ 15:30</span>
+                                </div>
+                            </div>
+                        </div>
+                    `
+                }
+            };
+            
+            container.innerHTML = formats[format].content;
+        }
+
+        function getVideoContent(formatName) {
+            if (mainPhoneVideo) {
+                if (mainPhoneVideo.type === 'youtube') {
+                    return `
+                        <div class="flex-1 bg-black rounded-lg overflow-hidden relative">
+                            <iframe src="${mainPhoneVideo.src}" class="w-full h-full" frameborder="0" allowfullscreen></iframe>
+                            ${isAdmin ? `
+                            <div class="absolute top-2 right-2 z-20">
+                                <button onclick="removeMainPhoneVideo()" class="bg-red-600 hover:bg-red-700 text-white p-1 rounded text-xs">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>` : ''}
+                        </div>
+                    `;
+                } else {
+                    return `
+                        <div class="flex-1 bg-black rounded-lg overflow-hidden relative">
+                            <video class="w-full h-full object-cover" controls muted autoplay loop>
+                                <source src="${mainPhoneVideo.src}" type="video/mp4">
+                            </video>
+                            ${isAdmin ? `
+                            <div class="absolute top-2 right-2 z-20">
+                                <button onclick="removeMainPhoneVideo()" class="bg-red-600 hover:bg-red-700 text-white p-1 rounded text-xs">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>` : ''}
+                        </div>
+                    `;
+                }
+            } else {
+                return `
+                    <div class="flex-1 bg-gray-800 rounded-lg flex flex-col items-center justify-center border-2 border-dashed border-gray-600">
+                        <i class="fas fa-video text-3xl text-gray-400 mb-2"></i>
+                        <p class="text-gray-400 text-xs font-bold">${formatName}</p>
+                        <p class="text-gray-500 text-xs">Seu Vídeo Aqui</p>
+                        ${isAdmin ? `
+                        <button onclick="handleMainPhoneClick()" class="mt-3 bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded text-xs">
+                            <i class="fas fa-plus mr-1"></i> Adicionar
+                        </button>` : ''}
+                    </div>
+                `;
+            }
+        }
+
+        function backToMenu() {
+            const menu = document.getElementById('video-menu');
+            const container = document.getElementById('selected-video-container');
+            const backButton = document.getElementById('back-button');
+            
+            menu.classList.remove('hidden');
+            container.classList.add('hidden');
+            backButton.classList.add('hidden');
+            
+            currentVideoFormat = null;
+        }
+
+        function handleMainPhoneClick() {
+            if (!isAdmin) {
+                alert('Apenas administradores podem adicionar vídeos. Faça login como admin primeiro.');
+                return;
+            }
+            currentPhoneId = 'main';
+            showVideoUploadModal();
+        }
+
+        function removeMainPhoneVideo() {
+            if (!isAdmin) {
+                alert('Apenas administradores podem remover vídeos.');
+                return;
+            }
+
+            if (confirm('Tem certeza que deseja remover este vídeo?')) {
+                mainPhoneVideo = null;
+                
+                // Salvar no localStorage
+                const savedVideos = JSON.parse(localStorage.getItem('phoneVideos') || '{}');
+                delete savedVideos['main'];
+                localStorage.setItem('phoneVideos', JSON.stringify(savedVideos));
+                
+                // Atualizar a visualização se estivermos em um formato
+                if (currentVideoFormat) {
+                    showVideoFormat(currentVideoFormat);
+                }
+                
+                alert('✅ Vídeo removido com sucesso!');
+            }
+        }
+
+        // Hide admin indicators
+        function hideAdminIndicators() {
+            for (let i = 1; i <= 6; i++) {
+                const indicator = document.getElementById(`admin-indicator-${i}`);
+                if (indicator) {
+                    indicator.classList.add('hidden');
+                }
+            }
+        }
+
+        // Set video in specific phone
+        function setVideoInPhone(phoneId, src, type, title = '') {
+            // Se for o celular principal (página 6)
+            if (phoneId === 'main') {
+                mainPhoneVideo = {
+                    src: src,
+                    type: type,
+                    title: title || 'Vídeo Principal',
+                    date: new Date().toISOString()
+                };
+                
+                // Salvar no localStorage
+                const savedVideos = JSON.parse(localStorage.getItem('phoneVideos') || '{}');
+                savedVideos['main'] = mainPhoneVideo;
+                localStorage.setItem('phoneVideos', JSON.stringify(savedVideos));
+                
+                // Atualizar a visualização se estivermos em um formato
+                if (currentVideoFormat) {
+                    showVideoFormat(currentVideoFormat);
+                }
+                return;
+            }
+
+            // Código original para outros celulares
+            const container = document.getElementById(`video-container-phone-${phoneId}`);
+            if (!container) return;
+
+            const phoneTypes = {
+                1: 'Stories',
+                2: 'Feed Post', 
+                3: 'Reels',
+                4: 'Stories + Poll',
+                5: 'Live',
+                6: 'IGTV'
+            };
+
+            if (type === 'youtube') {
+                container.innerHTML = `
+                    <div class="video-embed">
+                        <iframe src="${src}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    ${isAdmin ? `
+                    <div class="absolute top-2 right-2 z-20">
+                        <button onclick="removeVideoFromPhone(${phoneId})" class="bg-red-600 hover:bg-red-700 text-white p-1 rounded text-xs">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>` : ''}
+                `;
+            } else if (type === 'url') {
+                // Para URLs, tentar como vídeo primeiro, depois como iframe
+                container.innerHTML = `
+                    <div class="video-embed">
+                        <video controls muted autoplay loop style="display: block;" 
+                               onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                            <source src="${src}" type="video/mp4">
+                        </video>
+                        <iframe src="${src}" frameborder="0" allowfullscreen style="display: none; width: 100%; height: 100%;"></iframe>
+                    </div>
+                    ${isAdmin ? `
+                    <div class="absolute top-2 right-2 z-20">
+                        <button onclick="removeVideoFromPhone(${phoneId})" class="bg-red-600 hover:bg-red-700 text-white p-1 rounded text-xs">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>` : ''}
+                `;
+            } else {
+                // Para arquivos do computador (base64)
+                container.innerHTML = `
+                    <div class="video-embed">
+                        <video controls muted autoplay loop>
+                            <source src="${src}" type="video/mp4">
+                            Seu navegador não suporta vídeo HTML5.
+                        </video>
+                    </div>
+                    ${isAdmin ? `
+                    <div class="absolute top-2 right-2 z-20">
+                        <button onclick="removeVideoFromPhone(${phoneId})" class="bg-red-600 hover:bg-red-700 text-white p-1 rounded text-xs">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>` : ''}
+                `;
+            }
+
+            // Save to storage
+            phoneVideos[phoneId] = {
+                src: src,
+                type: type,
+                title: title || phoneTypes[phoneId],
+                date: new Date().toISOString()
+            };
+            savePhoneVideos();
+        }
+
+        // Remove video from phone
+        function removeVideoFromPhone(phoneId) {
+            if (!isAdmin) {
+                alert('Apenas administradores podem remover vídeos.');
+                return;
+            }
+
+            if (confirm('Tem certeza que deseja remover este vídeo?')) {
+                const container = document.getElementById(`video-container-phone-${phoneId}`);
+                const phoneTypes = {
+                    1: { icon: 'fas fa-play-circle', title: 'Stories' },
+                    2: { icon: 'fas fa-play-circle', title: 'Feed Post' },
+                    3: { icon: 'fas fa-video', title: 'Reels' },
+                    4: { icon: 'fas fa-poll', title: 'Stories + Poll' },
+                    5: { icon: 'fas fa-broadcast-tower', title: 'Live' },
+                    6: { icon: 'fas fa-tv', title: 'IGTV' }
+                };
+
+                const phoneType = phoneTypes[phoneId];
+                container.innerHTML = `
+                    <i class="${phoneType.icon} text-3xl mb-2"></i>
+                    <p class="text-sm font-bold">${phoneType.title}</p>
+                    <p class="text-xs">Seu Vídeo Aqui</p>
+                    <div id="admin-indicator-${phoneId}" class="${isAdmin ? '' : 'hidden'} mt-2 text-xs text-yellow-300">
+                        <i class="fas fa-edit"></i> Clique para editar
+                    </div>
+                `;
+                container.className = 'video-placeholder cursor-pointer';
+                container.onclick = () => handlePhoneClick(phoneId);
+
+                // Remove from storage
+                delete phoneVideos[phoneId];
+                savePhoneVideos();
+                
+                alert('✅ Vídeo removido com sucesso!');
+            }
+        }
+
+        // Video Upload System (Legacy - keeping for compatibility)
+        function showVideoUploadModal() {
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4';
+            const phoneTypes = {
+                1: 'Stories',
+                2: 'Feed Post', 
+                3: 'Reels',
+                4: 'Stories + Poll',
+                5: 'Live',
+                6: 'IGTV'
+            };
+            
+            modal.innerHTML = `
+                <div class="bg-gray-800 p-8 rounded-lg max-w-lg w-full mx-4 max-h-96 overflow-y-auto">
+                    <h3 class="text-2xl font-bold text-yellow-400 mb-6 text-center">📹 Adicionar Vídeo - ${phoneTypes[currentPhoneId] || 'Celular'}</h3>
+                    
+                    <!-- Tabs -->
+                    <div class="flex mb-6 bg-gray-700 rounded-lg p-1">
+                        <button onclick="switchVideoTab('upload')" id="tab-upload" class="flex-1 py-2 px-4 rounded text-sm font-medium bg-blue-600 text-white">
+                            📁 Upload
+                        </button>
+                        <button onclick="switchVideoTab('url')" id="tab-url" class="flex-1 py-2 px-4 rounded text-sm font-medium text-gray-300 hover:text-white">
+                            🔗 URL
+                        </button>
+                        <button onclick="switchVideoTab('youtube')" id="tab-youtube" class="flex-1 py-2 px-4 rounded text-sm font-medium text-gray-300 hover:text-white">
+                            📺 YouTube
+                        </button>
+                    </div>
+                    
+                    <!-- Upload Tab -->
+                    <div id="video-tab-upload" class="video-tab">
+                        <div class="video-upload-area mb-4" onclick="document.getElementById('video-file-input').click()">
+                            <i class="fas fa-cloud-upload-alt text-4xl text-blue-400 mb-2"></i>
+                            <p class="text-white font-medium">Clique para selecionar um vídeo</p>
+                            <p class="text-gray-400 text-sm">ou arraste e solte aqui</p>
+                            <p class="text-gray-500 text-xs mt-2">MP4, WebM, MOV (máx. 50MB)</p>
+                        </div>
+                        <input type="file" id="video-file-input" accept="video/mp4,video/webm,video/mov,video/avi" class="hidden">
+                        <div id="file-preview" class="hidden mb-4">
+                            <video id="preview-video" class="video-preview" controls muted></video>
+                            <p id="file-name" class="text-sm text-gray-300 mt-2"></p>
+                            <div class="mt-2 text-xs text-green-400">
+                                <i class="fas fa-check-circle mr-1"></i>
+                                Arquivo válido! Clique em "Confirmar" para adicionar.
+                            </div>
+                        </div>
+                        <div id="upload-progress" class="hidden mb-4">
+                            <div class="bg-gray-700 rounded-full h-2 mb-2">
+                                <div id="progress-bar" class="bg-blue-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+                            </div>
+                            <p class="text-sm text-gray-300 text-center">
+                                <i class="fas fa-spinner fa-spin mr-2"></i>
+                                Processando vídeo... <span id="progress-text">0%</span>
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- URL Tab -->
+                    <div id="video-tab-url" class="video-tab hidden">
+                        <div class="mb-4">
+                            <label class="block text-white text-sm font-medium mb-2">URL do Vídeo:</label>
+                            <input type="url" id="video-url-input" placeholder="https://www.instagram.com/p/ABC123/ ou qualquer link" class="w-full p-3 rounded bg-gray-700 text-white border border-gray-600">
+                            <p class="text-gray-400 text-xs mt-1">Cole qualquer link de vídeo da internet (Instagram, TikTok, Facebook, etc.)</p>
+                        </div>
+                        <div id="url-preview" class="hidden mb-4">
+                            <video id="url-preview-video" class="video-preview" controls muted></video>
+                        </div>
+                    </div>
+                    
+                    <!-- YouTube Tab -->
+                    <div id="video-tab-youtube" class="video-tab hidden">
+                        <div class="mb-4">
+                            <label class="block text-white text-sm font-medium mb-2">URL ou ID do YouTube:</label>
+                            <input type="text" id="youtube-id-input" placeholder="https://www.youtube.com/watch?v=dQw4w9WgXcQ ou apenas dQw4w9WgXcQ" class="w-full p-3 rounded bg-gray-700 text-white border border-gray-600">
+                            <p class="text-gray-400 text-xs mt-1">Cole a URL completa do YouTube ou apenas o ID do vídeo (11 caracteres)</p>
+                            <div class="mt-2 text-xs">
+                                <p class="text-green-400">✅ Aceita: youtube.com/watch?v=ABC123</p>
+                                <p class="text-green-400">✅ Aceita: youtu.be/ABC123</p>
+                                <p class="text-green-400">✅ Aceita: ABC123 (apenas o ID)</p>
+                            </div>
+                        </div>
+                        <div id="youtube-preview" class="hidden mb-4">
+                            <iframe id="youtube-preview-frame" class="w-full h-48 rounded" frameborder="0" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                    
+                    <!-- Buttons -->
+                    <div class="flex space-x-4 mt-6">
+                        <button onclick="previewVideo()" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-3 rounded font-semibold">
+                            👁️ Visualizar
+                        </button>
+                        <button onclick="confirmVideo()" class="flex-1 bg-green-600 hover:bg-green-700 text-white py-3 rounded font-semibold">
+                            ✅ Confirmar
+                        </button>
+                        <button onclick="closeVideoModal()" class="flex-1 bg-gray-600 hover:bg-gray-700 text-white py-3 rounded font-semibold">
+                            ❌ Cancelar
+                        </button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+            
+            // Setup file input handler
+            const fileInput = document.getElementById('video-file-input');
+            fileInput.addEventListener('change', handleFileSelect);
+            
+            // Setup drag and drop
+            const uploadArea = document.querySelector('.video-upload-area');
+            uploadArea.addEventListener('dragover', handleDragOver);
+            uploadArea.addEventListener('drop', handleFileDrop);
+        }
+
+        function switchVideoTab(tabName) {
+            // Update tab buttons
+            document.querySelectorAll('[id^="tab-"]').forEach(tab => {
+                tab.classList.remove('bg-blue-600', 'text-white');
+                tab.classList.add('text-gray-300');
+            });
+            document.getElementById(`tab-${tabName}`).classList.add('bg-blue-600', 'text-white');
+            document.getElementById(`tab-${tabName}`).classList.remove('text-gray-300');
+            
+            // Show/hide tab content
+            document.querySelectorAll('.video-tab').forEach(tab => tab.classList.add('hidden'));
+            document.getElementById(`video-tab-${tabName}`).classList.remove('hidden');
+        }
+
+        function handleFileSelect(event) {
+            const file = event.target.files[0];
+            if (file) {
+                displayFilePreview(file);
+            }
+        }
+
+        function handleDragOver(event) {
+            event.preventDefault();
+            event.currentTarget.classList.add('dragover');
+        }
+
+        function handleFileDrop(event) {
+            event.preventDefault();
+            event.currentTarget.classList.remove('dragover');
+            const file = event.dataTransfer.files[0];
+            if (file && file.type.startsWith('video/')) {
+                document.getElementById('video-file-input').files = event.dataTransfer.files;
+                displayFilePreview(file);
+            }
+        }
+
+        function displayFilePreview(file) {
+            const preview = document.getElementById('file-preview');
+            const video = document.getElementById('preview-video');
+            const fileName = document.getElementById('file-name');
+            const progressDiv = document.getElementById('upload-progress');
+            
+            // Mostrar progresso
+            if (progressDiv) {
+                progressDiv.classList.remove('hidden');
+                updateProgress(25, 'Carregando arquivo...');
+            }
+            
+            // Criar URL do objeto
+            const videoUrl = URL.createObjectURL(file);
+            video.src = videoUrl;
+            fileName.textContent = `📁 ${file.name} (${(file.size / 1024 / 1024).toFixed(1)}MB)`;
+            
+            // Quando o vídeo carregar
+            video.onloadedmetadata = () => {
+                updateProgress(75, 'Validando vídeo...');
+                setTimeout(() => {
+                    updateProgress(100, 'Pronto!');
+                    setTimeout(() => {
+                        if (progressDiv) progressDiv.classList.add('hidden');
+                        preview.classList.remove('hidden');
+                    }, 500);
+                }, 300);
+            };
+            
+            video.onerror = () => {
+                updateProgress(0, 'Erro ao carregar');
+                setTimeout(() => {
+                    if (progressDiv) progressDiv.classList.add('hidden');
+                    alert('❌ Erro ao carregar o vídeo. Verifique se o arquivo não está corrompido.');
+                }, 1000);
+            };
+        }
+        
+        function updateProgress(percent, text) {
+            try {
+                const progressDiv = document.getElementById('upload-progress');
+                const progressBar = document.getElementById('progress-bar');
+                const progressText = document.getElementById('progress-text');
+                
+                if (progressDiv && percent > 0) {
+                    progressDiv.classList.remove('hidden');
+                }
+                
+                if (progressBar) {
+                    progressBar.style.width = percent + '%';
+                }
+                
+                if (progressText) {
+                    progressText.textContent = text || (percent + '%');
+                }
+                
+                // Esconder progresso quando completar
+                if (percent === 100) {
+                    setTimeout(() => {
+                        if (progressDiv) {
+                            progressDiv.classList.add('hidden');
+                        }
+                    }, 1000);
+                }
+            } catch (error) {
+                console.error('Erro ao atualizar progresso:', error);
+            }
+        }
+
+        function previewVideo() {
+            const activeTab = document.querySelector('.video-tab:not(.hidden)').id;
+            
+            if (activeTab === 'video-tab-upload') {
+                const fileInput = document.getElementById('video-file-input');
+                if (fileInput.files[0]) {
+                    displayFilePreview(fileInput.files[0]);
+                } else {
+                    alert('Por favor, selecione um arquivo de vídeo primeiro!');
+                }
+            } else if (activeTab === 'video-tab-url') {
+                const urlInput = document.getElementById('video-url-input');
+                const url = urlInput.value.trim();
+                if (url && isValidVideoUrl(url)) {
+                    const preview = document.getElementById('url-preview');
+                    const video = document.getElementById('url-preview-video');
+                    
+                    // Tentar como vídeo direto primeiro
+                    video.src = url;
+                    video.onerror = function() {
+                        // Se falhar como vídeo, tentar como iframe
+                        preview.innerHTML = `
+                            <iframe src="${url}" class="video-preview" frameborder="0" allowfullscreen 
+                                    onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                            </iframe>
+                            <div style="display:none;" class="bg-yellow-600 p-4 rounded text-center">
+                                <p class="text-white">⚠️ Não foi possível visualizar este link</p>
+                                <p class="text-sm text-gray-200">Mas você ainda pode tentar usar no celular</p>
+                            </div>
+                        `;
+                    };
+                    preview.classList.remove('hidden');
+                } else {
+                    alert('Por favor, insira uma URL válida!');
+                }
+            } else if (activeTab === 'video-tab-youtube') {
+                const idInput = document.getElementById('youtube-id-input');
+                const videoId = idInput.value.trim();
+                if (videoId && isValidYouTubeId(videoId)) {
+                    const preview = document.getElementById('youtube-preview');
+                    const iframe = document.getElementById('youtube-preview-frame');
+                    iframe.src = `https://www.youtube.com/embed/${videoId}`;
+                    preview.classList.remove('hidden');
+                } else {
+                    alert('Por favor, insira um ID válido do YouTube!');
+                }
+            }
+        }
+
+        async function confirmVideo() {
+            try {
+                const activeTab = document.querySelector('.video-tab:not(.hidden)')?.id;
+                if (!activeTab) {
+                    alert('❌ Erro: Aba não encontrada!');
+                    return;
+                }
+
+                const confirmBtn = document.querySelector('button[onclick="confirmVideo()"]');
+                const originalText = confirmBtn ? confirmBtn.innerHTML : '✅ Confirmar';
+                
+                if (confirmBtn) {
+                    confirmBtn.innerHTML = '⏳ Processando...';
+                    confirmBtn.disabled = true;
+                }
+
+                let videoSrc = '';
+                let videoType = '';
+                let videoTitle = '';
+
+                if (activeTab === 'video-tab-upload') {
+                    const result = await processFileUpload();
+                    if (!result) {
+                        throw new Error('Falha ao processar arquivo');
+                    }
+                    videoSrc = result.src;
+                    videoType = result.type;
+                    videoTitle = result.title;
+                    
+                } else if (activeTab === 'video-tab-url') {
+                    const result = processUrlInput();
+                    if (!result) {
+                        throw new Error('Falha ao processar URL');
+                    }
+                    videoSrc = result.src;
+                    videoType = result.type;
+                    videoTitle = result.title;
+                    
+                } else if (activeTab === 'video-tab-youtube') {
+                    const result = processYouTubeInput();
+                    if (!result) {
+                        throw new Error('Falha ao processar YouTube');
+                    }
+                    videoSrc = result.src;
+                    videoType = result.type;
+                    videoTitle = result.title;
+                }
+
+                // Verificar se temos dados válidos
+                if (!currentPhoneId || !videoSrc) {
+                    throw new Error('Dados insuficientes para processar o vídeo');
+                }
+
+                // Aplicar vídeo ao celular (verificar se é galeria ou celular principal)
+                if (videoGalleryOpen) {
+                    setVideoInSmallPhone(currentPhoneId, videoSrc, videoType, videoTitle);
+                } else {
+                    setVideoInPhone(currentPhoneId, videoSrc, videoType, videoTitle);
+                }
+                closeVideoModal();
+                
+                // Feedback específico por tipo
+                const messages = {
+                    'file': '✅ Vídeo do computador carregado com sucesso!',
+                    'url': '✅ Vídeo da URL adicionado com sucesso!',
+                    'youtube': '✅ Vídeo do YouTube incorporado com sucesso!'
+                };
+                alert(messages[videoType] || '✅ Vídeo adicionado com sucesso!');
+
+            } catch (error) {
+                console.error('Erro ao confirmar vídeo:', error);
+                alert(`❌ Erro ao processar vídeo: ${error.message}`);
+                
+                // Restaurar botão
+                const confirmBtn = document.querySelector('button[onclick="confirmVideo()"]');
+                if (confirmBtn) {
+                    confirmBtn.innerHTML = '✅ Confirmar';
+                    confirmBtn.disabled = false;
+                }
+            }
+        }
+
+        // Processar upload de arquivo
+        async function processFileUpload() {
+            return new Promise((resolve, reject) => {
+                try {
+                    const fileInput = document.getElementById('video-file-input');
+                    
+                    if (!fileInput || !fileInput.files || !fileInput.files[0]) {
+                        alert('❌ Por favor, selecione um arquivo de vídeo primeiro!');
+                        resolve(null);
+                        return;
+                    }
+
+                    const file = fileInput.files[0];
+                    
+                    // Validações
+                    if (!file.type.startsWith('video/')) {
+                        alert('❌ Por favor, selecione apenas arquivos de vídeo!');
+                        resolve(null);
+                        return;
+                    }
+                    
+                    if (file.size > 50 * 1024 * 1024) { // 50MB
+                        alert('❌ Arquivo muito grande! Máximo permitido: 50MB');
+                        resolve(null);
+                        return;
+                    }
+
+                    // Mostrar progresso
+                    updateProgress(25, 'Processando arquivo...');
+
+                    // Criar URL temporária (mais eficiente que base64)
+                    const videoUrl = URL.createObjectURL(file);
+                    
+                    // Testar se o vídeo pode ser reproduzido
+                    const testVideo = document.createElement('video');
+                    testVideo.src = videoUrl;
+                    testVideo.muted = true; // Importante para autoplay
+                    
+                    testVideo.onloadedmetadata = () => {
+                        updateProgress(75, 'Validando vídeo...');
+                        setTimeout(() => {
+                            updateProgress(100, 'Pronto!');
+                            resolve({
+                                src: videoUrl,
+                                type: 'file',
+                                title: file.name
+                            });
+                        }, 500);
+                    };
+                    
+                    testVideo.onerror = (error) => {
+                        console.error('Erro no vídeo:', error);
+                        URL.revokeObjectURL(videoUrl);
+                        updateProgress(0, 'Erro!');
+                        alert('❌ Arquivo de vídeo inválido ou corrompido!');
+                        resolve(null);
+                    };
+                    
+                    // Timeout de 10 segundos
+                    setTimeout(() => {
+                        if (testVideo.readyState === 0) {
+                            URL.revokeObjectURL(videoUrl);
+                            updateProgress(0, 'Timeout!');
+                            alert('❌ Timeout ao carregar o vídeo. Tente um arquivo menor.');
+                            resolve(null);
+                        }
+                    }, 10000);
+                    
+                } catch (error) {
+                    console.error('Erro ao processar arquivo:', error);
+                    updateProgress(0, 'Erro!');
+                    alert('❌ Erro ao processar arquivo: ' + error.message);
+                    resolve(null);
+                }
+            });
+        }
+
+        // Processar URL
+        function processUrlInput() {
+            const urlInput = document.getElementById('video-url-input');
+            const url = urlInput?.value?.trim();
+            
+            if (!url) {
+                alert('❌ Por favor, insira uma URL!');
+                return null;
+            }
+            
+            if (!isValidVideoUrl(url)) {
+                alert('❌ Por favor, insira uma URL válida!');
+                return null;
+            }
+            
+            return {
+                src: url,
+                type: 'url',
+                title: 'Vídeo da URL'
+            };
+        }
+
+        // Processar YouTube
+        function processYouTubeInput() {
+            const idInput = document.getElementById('youtube-id-input');
+            let videoId = idInput?.value?.trim();
+            
+            if (!videoId) {
+                alert('❌ Por favor, insira um ID do YouTube!');
+                return null;
+            }
+            
+            // Extrair ID se for uma URL completa
+            if (videoId.includes('youtube.com') || videoId.includes('youtu.be')) {
+                const match = videoId.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+                if (match) {
+                    videoId = match[1];
+                } else {
+                    alert('❌ Não foi possível extrair o ID do YouTube da URL!');
+                    return null;
+                }
+            }
+            
+            if (!isValidYouTubeId(videoId)) {
+                alert('❌ ID do YouTube inválido! Deve ter 11 caracteres.');
+                return null;
+            }
+            
+            return {
+                src: `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&loop=1&playlist=${videoId}`,
+                type: 'youtube',
+                title: `YouTube: ${videoId}`
+            };
+        }
+
+        function isValidVideoUrl(url) {
+            try {
+                new URL(url);
+                return true; // Aceita qualquer URL válida
+            } catch {
+                return false;
+            }
+        }
+
+        function isValidYouTubeId(id) {
+            return /^[a-zA-Z0-9_-]{11}$/.test(id);
+        }
+
+        function setVideoInPhone(src, type) {
+            const videoContainer = document.getElementById('video-container-1');
+            
+            if (type === 'youtube') {
+                videoContainer.innerHTML = `
+                    <div class="absolute top-8 left-4 right-4">
+                        <div class="flex items-center mb-4">
+                            <div class="w-8 h-8 bg-gradient-to-r from-pink-500 to-purple-500 rounded-full mr-2"></div>
+                            <span class="text-white text-sm font-semibold">7segundos</span>
+                        </div>
+                    </div>
+                    <iframe src="${src}" class="w-full h-full rounded-lg" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    <div class="absolute top-2 right-2">
+                        <button onclick="removeVideoFromPhone()" class="bg-red-600 hover:bg-red-700 text-white p-1 rounded text-xs">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                `;
+            } else {
+                videoContainer.innerHTML = `
+                    <div class="absolute top-8 left-4 right-4">
+                        <div class="flex items-center mb-4">
+                            <div class="w-8 h-8 bg-gradient-to-r from-pink-500 to-purple-500 rounded-full mr-2"></div>
+                            <span class="text-white text-sm font-semibold">7segundos</span>
+                        </div>
+                    </div>
+                    <video class="w-full h-full object-cover rounded-lg" controls muted autoplay loop>
+                        <source src="${src}" type="video/mp4">
+                        Seu navegador não suporta vídeo HTML5.
+                    </video>
+                    <div class="absolute top-2 right-2">
+                        <button onclick="removeVideoFromPhone()" class="bg-red-600 hover:bg-red-700 text-white p-1 rounded text-xs">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                `;
+            }
+        }
+
+        function removeVideoFromPhone() {
+            if (confirm('Tem certeza que deseja remover o vídeo?')) {
+                const videoContainer = document.getElementById('video-container-1');
+                videoContainer.innerHTML = `
+                    <div class="mb-4">
+                        <i class="fas fa-video text-4xl text-yellow-400 mb-2"></i>
+                        <h3 class="text-sm font-bold mb-2">SEU VÍDEO AQUI</h3>
+                        <p class="text-xs text-gray-300 mb-4">Escolha uma das opções:</p>
+                    </div>
+                    
+                    <div class="space-y-2 w-full">
+                        <button onclick="showVideoUploadModal()" class="w-full bg-red-600 hover:bg-red-700 text-white py-2 px-3 rounded text-xs font-semibold transition-all">
+                            📹 Adicionar Vídeo
+                        </button>
+                        <button onclick="showVideoInstructions()" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 px-3 rounded text-xs font-semibold transition-all">
+                            ❓ Como Funciona
+                        </button>
+                    </div>
+                `;
+                alert('✅ Vídeo removido com sucesso!');
+            }
+        }
+
+        function showVideoInstructions() {
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4';
+            modal.innerHTML = `
+                <div class="bg-gray-800 p-8 rounded-lg max-w-lg w-full mx-4 max-h-96 overflow-y-auto">
+                    <h3 class="text-2xl font-bold text-yellow-400 mb-6 text-center">❓ Como Adicionar Seu Vídeo</h3>
+                    
+                    <div class="space-y-4 text-white text-sm">
+                        <div class="bg-blue-900 p-4 rounded-lg">
+                            <h4 class="font-bold text-blue-300 mb-2">📁 Opção 1: Upload de Arquivo</h4>
+                            <ul class="space-y-1 text-gray-300">
+                                <li>• Clique em "Escolher arquivo" ou arraste o vídeo</li>
+                                <li>• Formatos aceitos: MP4, WebM, MOV</li>
+                                <li>• Tamanho máximo: 100MB</li>
+                                <li>• Melhor para vídeos do seu celular/câmera</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="bg-green-900 p-4 rounded-lg">
+                            <h4 class="font-bold text-green-300 mb-2">🔗 Opção 2: Qualquer Link</h4>
+                            <ul class="space-y-1 text-gray-300">
+                                <li>• Cole QUALQUER link de vídeo da internet</li>
+                                <li>• Funciona com: Instagram, TikTok, Facebook, etc.</li>
+                                <li>• Ex: https://www.instagram.com/p/ABC123/</li>
+                                <li>• O sistema tenta exibir automaticamente</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="bg-red-900 p-4 rounded-lg">
+                            <h4 class="font-bold text-red-300 mb-2">📺 Opção 3: YouTube</h4>
+                            <ul class="space-y-1 text-gray-300">
+                                <li>• Copie apenas o ID do vídeo do YouTube</li>
+                                <li>• Ex: se a URL é youtube.com/watch?v=ABC123</li>
+                                <li>• Cole apenas: ABC123</li>
+                                <li>• Funciona com qualquer vídeo público do YouTube</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="bg-yellow-900 p-4 rounded-lg">
+                            <h4 class="font-bold text-yellow-300 mb-2">💡 Dicas Importantes</h4>
+                            <ul class="space-y-1 text-gray-300">
+                                <li>• Use o botão "Visualizar" antes de confirmar</li>
+                                <li>• Vídeos verticais (9:16) ficam melhores no celular</li>
+                                <li>• Você pode trocar o vídeo a qualquer momento</li>
+                                <li>• O vídeo aparecerá em todos os mockups do Instagram</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 text-center">
+                        <button onclick="closeVideoModal()" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded font-semibold">
+                            Entendi! Vou Adicionar Meu Vídeo
+                        </button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        function closeVideoModal() {
+            const modal = document.querySelector('.fixed.inset-0.bg-black.bg-opacity-50');
+            if (modal) {
+                modal.remove();
+            }
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowDown' || e.key === ' ') {
+                if (currentPage < totalPages - 1) {
+                    goToPage(currentPage + 1);
+                }
+            } else if (e.key === 'ArrowUp') {
+                if (currentPage > 0) {
+                    goToPage(currentPage - 1);
+                }
+            } else if (e.key === 'Escape') {
+                // Fechar modais com ESC
+                closeStatModal();
+                closeAdminModal();
+                closeVideoModal();
+            }
+        });
+    </script>
+
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'976d21fc026f6f85',t:'MTc1NjQ4MTg3OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
+<!-- partial -->
+  
+</body>
+</html>
